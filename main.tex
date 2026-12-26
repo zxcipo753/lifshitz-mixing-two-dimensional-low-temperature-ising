@@ -1,0 +1,2691 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9in,centering,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{RGB}{21,68,96}
+\definecolor{brick}{RGB}{153,68,42}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The Lifshitz mixing exponent for the two-dimensional Ising model with plus boundary conditions},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Low-temperature Ising Glauber dynamics},
+  pdfkeywords={Ising model, mixing time, Glauber dynamics, weak Poincare inequality}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape The Lifshitz mixing exponent in two dimensions}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt,leftmargin=1.65em}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\Dob}{\mathrm{Dob}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\bref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\Large\bfseries The Lifshitz mixing exponent for the two-dimensional\\[3pt]
+Ising model with plus boundary conditions}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:zxcipo753@gmail.com}{zxcipo753@gmail.com}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider rate-one heat-bath dynamics for the zero-field Ising model on an
+$n\times n$ square with plus boundary conditions. For every fixed finite
+$\beta>\beta_c$ we prove that its worst-case total variation mixing time satisfies
+\[
+ c_\beta n^2\le t_{\mix}^{+}(1/4)
+ \le n^2\exp\!\left(C_\beta\sqrt{\log n\,\log\log n}\right).
+\]
+The upper bound uses the decorated interface representation of Ganguly and
+Gheissari. We compare resampling along that interface to single-spin updates
+with the exterior distributed according to the Gibbs law. A growing number of
+cuts in a renewal bridge gives a weak Poincar\'e inequality with a coefficient
+of order $n^{2+o(1)}$. A sequence of comparisons above a moving curve brings
+the dynamics from all minus into the range of this inequality. For the lower
+bound we construct a bounded increasing observable whose squared gradient
+has an exponential moment of surface order. Entropy dissipation then gives
+a quadratic obstruction already from all minus.
+\end{abstract}
+
+\section{Introduction}\label{s1}
+
+How long can a minus droplet persist when all the spins around a square are
+held at plus? The phase ordering picture of Lifshitz~\cite{Lif} suggests that
+a droplet of diameter $n$ recedes on the time scale $n^2$. At positive
+temperature, many spins change far from the interface before it has moved
+appreciably. Two difficulties arise. An interface can turn back on itself,
+so the local dynamics has no immediate description as a heat equation for
+its height. Conversely, an observable used to detect the persistence of the
+droplet must be insensitive to spin changes in the bulk.
+
+\subsection{The result}
+Let $\Lambda_n=\{1,\ldots,n\}^2\subset\Z^2$. Spins outside the square
+are fixed at $+1$. Give each assignment on the square probability
+\[
+  \pi_n^+(\sigma)=\frac{1}{Z_n^+}
+   \exp\!\left(\beta\!\sum_{\{x,y\}:\,x\sim y,\ \{x,y\}\cap\Lambda_n\ne\varnothing}
+                           \sigma_x\sigma_y\right),
+\]
+where the sum counts each nearest-neighbour bond once. At each site an
+independent rate-one clock replaces the spin by a draw from its conditional
+law given the other spins. Write $P_t^+$ for this semigroup and set
+\[
+ d_n(t)=\max_\sigma\|P_t^+(\sigma,\cdot)-\pi_n^+\|_{\TV},\qquad
+ t_{\mix}^+(\epsilon)=\inf\{t\ge0:d_n(t)\le\epsilon\},
+\]
+where total variation (TV) is the supremum of the absolute probability difference over events.
+
+\begin{theorem}\label{main}
+Fix $\beta_c<\beta<\infty$, where $\beta_c=\tfrac12\log(1+\sqrt2)$.
+There are $c_\beta,C_\beta>0$ such that, for all sufficiently large $n$,
+\[
+  c_\beta n^2\le t_{\mix}^+(1/4)\le
+   n^2\exp\!\left(C_\beta\sqrt{\log n\,\log\log n}\right).
+\]
+The lower bound holds for the deterministic all-minus initial condition.
+In particular,
+$\lim_{n\to\infty}\log t_{\mix}^+(1/4)/\log n=2$.
+\end{theorem}
+
+The subpower factor in the upper bound diverges. The question of a uniform
+$O_\beta(n^2)$ upper bound and the identification of a limiting interface
+motion remain open here. All constants below may depend on $\beta$.
+We take all logarithms to base $e$.
+
+\subsection{Relation to previous results}
+At sufficiently low temperature Martinelli and Toninelli~\cite{MT} proved
+upper bounds $\exp(C_\epsilon n^\epsilon)$ for every fixed $\epsilon>0$.
+Lubetzky, Martinelli, Sly and Toninelli~\cite{LMST} obtained
+$\exp(C_\beta(\log n)^2)$ throughout $\beta>\beta_c$. A different regime
+is treated by Caputo, Martinelli, Simenhaus and Toninelli~\cite[Theorem~2
+and Remark~2]{CMST}, who obtain quadratic bounds in two dimensions at zero
+temperature and for $\beta\ge C\log n$. Rapid ordering from sufficiently
+plus-biased independent spins on the plane is studied by Gheissari and
+Sly~\cite{GS}. Here the inverse temperature is fixed and the initial
+configuration can be chosen adversarially.
+
+Our closest antecedent is the preprint of Ganguly and Gheissari~\cite{GG},
+abbreviated GG. Their Theorems~1.1 and~1.3 give a polynomial upper bound
+$n^{C_\beta}$ for the plus square and for a square with plus spins to the
+north and east and minus spins to the south and west. We call the latter
+boundary condition \emph{diagonal Dobrushin}. We use their equilibrium
+construction of a marked renewal process for the separating interface,
+including the exponential moment and normalization results in
+\cite[Propositions~4.8 and~4.10, Corollary~4.9 and Appendix~A]{GG}.
+We also use their strategy of combining a weak Poincar\'e inequality with
+comparisons from the extreme initial states. Section~\ref{s2} specifies the
+inputs and the domains on which we use them.
+
+A fixed loss in a two-block comparison repeated at each dyadic scale
+produces an unspecified power of the side length. Two other steps can
+also cost powers of $n$. A direct comparison of updates in a strip of
+width $C\log n$ costs an exponential in that width, and growing the
+domain one spin at a time requires order $n^2$ successive mixing estimates.
+We treat these three losses separately below.
+
+On the lower side, Bodineau and Martinelli~\cite{BM} developed
+droplet observables for relaxation and logarithmic Sobolev inequalities.
+See also the discussion of near-quadratic lower bounds in
+\cite[Section~1.3]{MT} and \cite[Section~1]{GG}.
+For a fixed total variation threshold one needs a bounded test that
+separates the evolving and stationary laws. We give a direct proof on the
+square, independent of the interface results of GG. The proof also yields
+a bound for the probability of an early passage between phases.
+
+\subsection{Organization of the proof}
+For a Gibbs law $\pi$ on a finite set $\Lambda$, write
+\[
+ D_x^\pi(f)=\pi[\Var(f\mid\sigma_{x^c})],\qquad
+ D_V^\pi(f)=\sum_{x\in V}D_x^\pi(f),\qquad
+ V_B^\pi(f)=\pi[\Var(f\mid\sigma_{B^c})].
+\]
+Here $x^c$ omits just $x$. Blocks are intersected with $\Lambda$ and
+$B^{+s}$ denotes enlargement by $\ell^\infty$ distance $s$. Set
+$o_f=\sup f-\inf f$. The rate-one Dirichlet form is
+$D^\pi=D^\pi_\Lambda$. An $(a,\delta)$ weak Poincar\'e inequality
+(WPI) means $\Var_\pi f\le aD^\pi(f)+\delta o_f^2$.
+
+\begin{theorem}[Local variance comparison]\label{local}
+Let $\pi$ be the diagonal Dobrushin law in $\Lambda_n$. There are constants
+$K_{\rm loc},C,c>0$ such that, for every deterministic box $B$ of side at most
+$L\ge2$ and every $f$,
+\begin{equation}\label{e1}
+ V_B^\pi(f)\le C L^C D_{B^{+K_{\rm loc} L}}^\pi(f)+C n^C e^{-cL}o_f^2 .
+\end{equation}
+The same holds after sign reversal, in diagonal rectangles of width $n$
+and aspect ratio in $[0.99,1.01]$, and in arbitrary subsets of $\Lambda_n$
+with a common boundary sign.
+\end{theorem}
+
+The distinction between an average and a uniform bound in~\eqref{e1} matters.
+Freezing the exterior of a small box can leave several alternating boundary
+arcs. We explore farther out, until a typical exterior has either a single
+sign or two well-separated arcs apart from short corner regions.
+On this enlarged domain we obtain a full spectral gap before averaging.
+Thus $L=C_A\log n$ gives error $n^{-A}$ for any fixed $A$ at a cost
+polynomial in $\log n$. An error of order $L^{-b}$ at each location would
+accumulate too quickly.
+
+Sections~\ref{s2}--\ref{s6} prove Theorem~\ref{local}.
+Two elementary ingredients are used in advance. The coupling in
+\eqref{e5} uses only equilibrium estimates, as does the bisection in
+Section~\ref{s8} up to its last step. For their first application we
+bound the inverse gap in the last boxes directly by cutwidth.
+Sections~\ref{s7} and~\ref{s8} return to these arguments with
+\eqref{e1} available.
+
+In Section~\ref{s9} we keep the marked components crossing $k-1$ columns
+and compare their heights with a rounded Gaussian bridge. The variance
+cost is $O(k^2)$, while each column occurs in at most four children of a
+given bridge. Letting $k$ grow makes the cumulative exponent approach two.
+Sections~\ref{s10}--\ref{s12} propagate the plus phase by comparing
+overlapping rectangles simultaneously. Only one change of initial law is
+then needed at each scale. Sections~\ref{s13} and~\ref{s14} prove the
+lower bound and its consequences. They can be read directly after this
+section.
+
+\section{Contours and a preliminary variance bound}\label{s2}
+
+We first work on an auxiliary rectangle of width $m\le M$ and comparable
+height. Our aim in this section is a WPI with polynomial coefficient and
+error $M^{-b}$ for any fixed $b$. This is sufficient when $M$ is of order
+$\log n$. At the scale of the whole system we will need a different
+comparison, proved in Section~\ref{s9}.
+
+\subsection{Paths, reservations and spin laws}\label{static}
+Place the primal sites at half-integer coordinates in
+$(0,w)\times(0,h)$. For each bond with an endpoint in the rectangle, draw
+its crossing dual edge if the two spins disagree. With diagonal Dobrushin
+boundary the resulting graph has odd vertices $a=(0,h)$ and $b=(w,0)$.
+With a common boundary sign all degrees are even. In either case the
+disagreement graph determines the spins, by integration from the exterior.
+The graph weight is proportional to $u^{|F|}$ for edge set $F$ and
+$u=e^{-2\beta}=\tanh\beta^*$, where $\beta^*<\beta_c$ is the dual inverse
+temperature.
+
+Use the southeast splitting of \cite[Definitions~3.3--3.5]{GG}. At degree
+two follow the other edge. At a vertex of degree three or four, pair north
+with west and south with east whenever both edges are present. An unpaired
+edge starts or ends a trail. This gives a unique open trail $\Gamma$ from
+$a$ to $b$, possibly with repeated vertices. A trail is admissible if
+splitting its own edge set recovers that trail.
+
+For a finite dual graph $H$, let $Q_\gamma$ consist of the edges of
+$\gamma$ and the partners of each used edge at \emph{both} its ends,
+including the first and last vertices of the entire trail. Intersect this
+set with $H$ when deleting edges. The convention for an artificial cut
+inside a trail will be different (Section~\ref{s5.1}). Write
+\[
+ Z_0(H)=\sum_{\substack{F\subset E(H)\\\partial F=\varnothing}} u^{|F|},
+ \qquad
+ q_H(\gamma)=u^{|\gamma|}\frac{Z_0(H\setminus Q_\gamma)}{Z_0(H)},
+\]
+where $\partial F$ denotes the odd vertices. Indeed, off the trail the
+remaining edges are exactly an even graph avoiding its reservations.
+Summing $q_H$ over admissible trails between two distinct vertices gives
+their zero-field spin correlation at $\beta^*$ by the high-temperature
+expansion. Deleting edges increases the weight of any surviving trail.
+To see this, the multiplier in $Z_0$ on adding an edge $xy$ is
+$1+u\langle\sigma_x\sigma_y\rangle_{H,\beta^*}$. Use the
+Griffiths--Kelly--Sherman (GKS) inequalities~\cite{KS} in the two graphs
+with and without reservations.
+
+Let $R$ denote the actual dual rectangle and $q_\infty$ the limit of
+$q_H$ on an exhaustion of the lattice. On the \emph{same} family of
+admissible trails inside $R$, define the physical and reference laws by
+\[
+ \bar\pi(\gamma)=\frac{q_R(\gamma)}{\sum_\eta q_R(\eta)},\qquad
+ \bar\pi^\infty(\gamma)=\frac{q_\infty(\gamma)}{\sum_\eta q_\infty(\eta)},
+ \qquad
+ \frac{d\bar\pi}{d\bar\pi^\infty}=\frac{\psi}{Z},
+ \quad \psi=\frac{q_R}{q_\infty}\ge1,\quad Z=\bar\pi^\infty[\psi].
+\]
+Write $\xi$ for the inverse correlation norm. The full dual correlation
+at displacement $v\ne0$ is at most $e^{-\xi(v)}$, and also at most
+$C|v|^{-1/2}e^{-\xi(v)}$. We use
+\cite[(4.1)--(4.8)]{GG} and the directional asymptotic and curvature
+in \cite[Theorems A and B]{CIV}. Let $h_s$ be the supporting tilt with
+$h_s\cdot(1,s)=\xi(1,s)$. Then $\xi(v)-h_s\cdot v\ge0$.
+Near the forward ray this excess is comparable to the square of the
+transverse displacement divided by $|v|$. Outside any fixed neighbourhood
+of its direction the excess is at least $c|v|$. The constants are uniform
+over compact slope intervals.
+
+The \emph{ground configuration} of $\gamma$ has precisely $\gamma$ as its
+disagreement set. The endpoints of the primal bonds dual to $Q_\gamma$
+form its collar. Given $\Gamma=\gamma$, spins there are fixed to their
+ground values. At a turn two crossed bonds share a site, and at a straight
+passage the reserved bonds propagate the prescribed spins from one bond
+to the next. The components outside the collar have independent Gibbs
+laws with one boundary sign per component
+\cite[Observation~3.6]{GG}. This conclusion requires the whole trail.
+
+We will repeatedly use the following consequence for two free sets $U,V$
+with the same common boundary sign. For $S\subset U\cap V$,
+\begin{equation*}
+ \big\|\pi_U^+|_S-\pi_V^+|_S\big\|_{\TV}
+   \le C\sum_{x\in S,\,y\in U\triangle V}e^{-c|x-y|}.
+\end{equation*}
+Compare each domain to the intersection, pinning one site at a time.
+The change in the probability of a plus at $x$ is bounded by a constant
+times the truncated correlation with the new pin, since either spin
+value has conditional probability at least $p=(1+e^{8\beta})^{-1}$.
+The uniform exponential bound follows from the GHS inequality~\cite{GHS}
+and pure-phase decay, as in \cite[(2.32)--(2.33)]{BCK} and
+\cite[(3.3)]{GG}. Sum the one-site discrepancies in a monotone coupling.
+Common plus pins simply remove the same sites from both domains. Spin
+reversal gives the minus version.
+
+\subsection{The decorated reference law}\label{marks}
+
+An internal visit to $v$ is a cone point when the entire past and future
+lie in $v-\mathcal C$ and $v+\mathcal C$, respectively, where
+\[
+ \mathcal C=\{(x,y):x\ge0,\ -2x\le y\le0\}.
+\]
+Cut at all such visits. If there is no internal cone point, regard the
+whole path as one exceptional piece with no marks. Otherwise write
+$\eta_0,\ldots,\eta_{m+1}$ for the successive increments, including the
+two end pieces, and set $q[i,j]=q_\infty(\eta_i\circ\cdots\circ\eta_j)$,
+with empty value one. Following \cite[Definitions~4.4--4.6]{GG} and
+the interval construction of \cite[Appendix~A]{IOSV}, mark each
+interval $[i,j]$, $i<j$, independently given the trail. Its probability
+of being open is $f_{ij}/(1+f_{ij})$, where
+\[
+ 1+f_{ij}=\frac{q[i,j]q[i+1,j-1]}{q[i,j-1]q[i+1,j]} .
+\]
+Use this same marking kernel $\mathcal P_\gamma$ for both path laws and
+denote the resulting laws by $\widehat\pi$ and $\widehat\pi^\infty$.
+A cut between increments is a \emph{renewal} if no open interval spans
+it. The strings between renewals, including the two ends, are the
+\emph{components}. A decomposition with at most two components is
+exceptional.
+
+Multiplying $q_\infty(\gamma)$ by the probability of a mark assignment
+and telescoping gives the product of the $q[i,i]$ and one factor $f_{ij}$
+for each open interval. No factor crosses a renewal. At a cone point a
+compatible continuation preserves all earlier cone points, by closure of
+$\mathcal C$ under addition. Any earlier failed cone test already has a
+witness on the prefix, since success up to the cut would imply success
+after continuation. The same argument applies backwards. The cones
+separate adjacent interiors. These facts give a product of component
+weights under the reference law with fixed total displacement. Under
+the physical law the extra factor $\psi/Z$ remains.
+
+Here and below a retained string specifies its actual endpoints,
+increments, marks with indices local to the string, and renewals.
+Intervals crossing a retained renewal must be closed. We never reveal
+the number or the absolute indices of the hidden increments. For
+instance, two strings of different lengths with the same displacement
+can occupy the same gap. Revealing the index of the next increment would
+distinguish them and change the conditional law.
+
+\paragraph{Equilibrium input from GG.}
+We use \cite[Propositions~4.8 and~4.10, Corollary~4.9, Remark~4.11
+and Appendix~A.1--A.2]{GG} in the following form. Weight each component
+also by $\exp(h_s\cdot v)$ for its displacement $v=(T,Y)$. This does
+not affect a bridge of prescribed displacement. For a nonexceptional
+string the weights are a left end measure, a positive number of copies
+of a bulk measure $p_s$, and a right end measure. The sum of their
+products at fixed displacement is a convolution of the end measures
+with $\sum_{j\ge1}(p_s^{D})^{*j}$, where the superscript $D$ means
+displacement marginal. The exceptional measure is a separate summand.
+Uniformly on compact subintervals of $(-2,0)$,
+\[
+ \sum_\omega p_s(\omega)=1,\qquad
+ \EE_{p_s}Y=s\EE_{p_s}T,\qquad
+ \sum_\omega e^{c|\omega|}\rho(\omega)\le C
+\]
+for $\rho$ equal to the bulk, either end, or exceptional measure, with
+$|\omega|$ the number of edges. The end masses are bounded below.
+These are the external renewal estimates used in this paper. For a
+modified domain we check that each end has a bounded option of positive
+tilted weight and that every intervening bulk bridge fits the domain.
+In a rectangle the words $\mathrm{SE}$ and $\mathrm{ES}$ work at the two
+ends. The bulk diamonds lie inside the coordinate rectangles between
+their endpoints. Section~\ref{s4} checks the partially filled strips.
+
+For a string between two internal renewals we use the bulk renewal sum
+$U=\sum_{j\ge0}(p_s^{D})^{*j}$, allowing the empty string. A physical
+endpoint retains its own end law. The cutoff event $\mathcal G_Q$
+requires at least three components for the original path and length at
+most $Q$ for every component. On a bridge wider than $2Q$ the first
+requirement is automatic once the length bound holds. After true cuts
+the only remaining restrictions on the subbridges are the individual
+length bounds, the inherited ends and the prescribed displacements.
+
+
+\subsection{Cutwidth, censoring and the common-sign estimate}
+We recall two dynamical comparisons. They are also used in
+\cite[Sections~2--3]{GG}. The first controls a small box for any
+exterior, while the second lets us grow a domain from an extreme state.
+
+\paragraph{Cutwidth.}
+For a domain $U$ with arbitrary fixed exterior, order its sites with at most $c_*$ bonds
+crossing each initial-segment cut. Then the full inverse gap is at most
+$p^{-1}|U|e^{4\beta c_*}$. Route a pair $\sigma,\tau$ by replacing its spins in that order.
+Just before a nontrivial step at $i$ the current state $a$ has the earlier spins from
+$\tau$ and the rest from $\sigma$. Let $b$ have the complementary assignments. For a fixed
+directed transition at $i$, the encoding by $b$ is injective. Only crossing bonds affect
+the ratio $\pi(\sigma)\pi(\tau)/(\pi(a)\pi(b))\le e^{4\beta c_*}$. Apply Cauchy--Schwarz
+over at most $|U|$ steps in the two-copy variance formula, sum over $b$, and use rate at
+least $p$ for the directed transition. This gives the bound. A row-by-row order on a subset
+of a square of side $m$ costs at most $m+1$ crossing bonds, by restriction of the full
+order.
+
+\paragraph{Censoring.}
+By the Peres--Winkler comparison~\cite{PW}, from the upper extremum any fixed censoring of
+the updates gives a law stochastically above the true law, and the true law is closer in TV
+to equilibrium. In fact an increasing density relative to the Gibbs law remains increasing
+after a single-site heat bath by attractiveness and reversibility. Each update decreases
+such a law stochastically by the nonnegative conditional covariance of its density with any
+increasing test function on the updated spin. Apply this comparison along the deterministic
+update list, using monotonicity of the common updates. Average over the Poisson update list
+for deterministic time schedules. For the uncensored law with density $h$ the event
+$\{h>1\}$ attains its TV distance to equilibrium and is increasing. Testing both laws on
+it gives the distance inequality. The lower
+extremum follows by reversing signs.
+
+\paragraph{A preliminary estimate in a pure phase.}
+For any fixed $b$ and any free set inside a square of side $O(M)$
+with one boundary sign, we need
+\[
+ \Var_\pi f\le C_b M^{C_b}D^\pi(f)+M^{-b}o_f^2.
+\]
+Use the bisection in Section~\ref{s8} with $l=C'_b\log M$.
+After removing the good restriction at each terminal rectangle, apply
+the cutwidth estimate above. The cost is at most
+$p^{-1}O(l^2)e^{4\beta(100l+O(1))}$, polynomial in $M$.
+All preceding steps of that bisection use only common-sign influence,
+the cluster bound of Section~\ref{s5.2} and projection inequalities.
+The complement of the good set has mass at most $CM^2 e^{-cl}$.
+Choosing $C'_b$ sufficiently large proves this preliminary WPI
+independently of Theorem~\ref{local}.
+
+\subsection{Uniform renewal estimates}
+
+We give details of the uniformity in \cite[Lemmas~4.13, 4.14 and~4.16 and (4.24)]{GG}
+needed when end restrictions and scales vary. In these paragraphs $x$ denotes a horizontal
+length. On the compact slope intervals used here the uncut law has an exponential moment of
+the full component length and masses uniformly bounded below at the words
+$\mathrm E,\mathrm{ESE},\mathrm{ESSE}$, of respective displacements $(1,0),(2,-1),(2,-2)$.
+To restore total mass one and mean slope $s$ after removing components of length above $Q$,
+adjust the two tilt coordinates. The equations for the tilted masses are $\sum p=1$ and
+$\sum (Y-sT)p=0$, using unnormalized weights $p$. At the initial tilt the absolute Jacobian
+determinant equals $\EE T\cdot\EE(Y-sT)^2$ in coordinates conjugate to $T$ and $Y-sT$. It
+is bounded below. The removed terms and the changes in derivatives are exponentially small,
+so the implicit function bound is uniform and the tilt changes by $O(e^{-cQ})$. Write
+$p_{s,Q}$ for the resulting bulk law and $U_{s,Q}$ for its renewal sum.
+Truncate both end laws, apply the same tilt, and normalize each separately. This leaves
+the bridge law unchanged because the total displacement is fixed and each end occurs
+exactly once. Their simple bounded options give uniform lower bounds on both normalizers.
+
+The Fourier calculation in Section~\ref{s9.2} for the bulk renewal sum also gives the
+upper bound $C/\sqrt x$ uniformly in the vertical coordinate by integrating the
+absolute value in Fourier inversion. At deviations $\le D\sqrt x$ it gives a lower bound
+$c_D/\sqrt x$ by the same calculation, with bounded rescaled deviation and hence a Gaussian
+factor bounded below. These assertions need only $x$ large, independently of $Q$.
+Convolution with the normalized end laws preserves the upper bound by removing their
+exponentially small tail of horizontal size $>x/4$ and using the bulk bound on the rest.
+The renewal mass is at most one at every point because the bulk horizontal coordinate
+strictly increases. The lower bound follows by keeping the bounded end options. This also
+proves the corresponding assertions without a cutoff.
+
+For $x\ge L_0Q$, sample the left end and then bulk components up to the first renewal with
+horizontal coordinate $\ge x/2$. Compared to these unconditioned draws the bridge density
+on this prefix is bounded by a constant. The denominator is at least $c/\sqrt x$ and the
+suffix upper bound is $C/\sqrt x$ since the overshoot is $\le Q$. There are at most $x+1$
+draws. For the independent bulk draws the centred displacements $Y-sT$ have log moment
+generating function bounded by $C\theta^2$ for $|\theta|\le c$. The exponential martingale
+maximal bound, adding the exponential end tail, gives $C\exp[-c\min(u^2/x,u)]$ for a
+deviation $\ge u$ at any renewal in this half. Repeat from the right to get the bound for
+the maximum over the whole bridge. In particular the constants do not depend on the size of
+the larger domain in which the two fixed endpoints arose. Before conditioning on the
+cutoff, the exceptional mass and a component longer than $Q\le x$ cost at most
+$Cx^{3/2}e^{-cQ}$ together by the GG exponential moments, a sum over at most $x+2$
+component positions, and the lower normalizer.
+
+\subsection{A split with two exterior histories}
+
+To make the use of possibly restricted end laws explicit, we give a proof of the relevant
+split. We implement the split of \cite[Section~5.1]{GG} by a reversible chain on two
+exterior histories.
+\begin{lemma}[Two histories]\label{two}
+For a bridge of horizontal length $x\ge L_0Q$ and slope $s\in[-13/8,-3/8]$ under the
+component-length cutoff $Q$, let $I$ be the prefix through the first renewal at or to the
+right of $x/3$, and $J$ the suffix starting at the last renewal at or to the left of
+$2x/3$. The boundary of the bridge itself may be a bulk cut, in which case the
+corresponding end has the unit law at the empty string. The two histories record the
+complete marks. Write $(l,y)$ and $(r,z)$ for their inner endpoints relative to the
+starting point of the bridge. Thus $x/3\le l\le x/3+Q+1$ and $2x/3-Q-1\le r\le2x/3$. For
+every function $g$ on this bridge we have
+\[
+ \Var g\le C_0\big(\EE\Var(g\mid I)
+                      +\EE\Var(g\mid J)\big),
+\]
+with a fixed $C_0$ for sufficiently large $L_0,Q$.
+\end{lemma}
+
+\begin{proof}
+Consider the reversible bipartite chain $P$ going from one history to the other according
+to their joint law, with stationary probability $\lambda$ giving half weight to each
+marginal. Denote by $H$ the deviation $y-sl$ or $z-sr$. Set $V=1+|H|/\sqrt x$. We claim
+$PV\le aV+C$ for $a<1$. Given $I$, the expected absolute deviation at $J$ is at most
+\[
+ \sup_{l,r}\frac{x-r}{x-l}|H(I)|+\EE[\Delta\mid I]
+\]
+where $\Delta$ is the maximum renewal deviation about the \emph{new} chord. The reverse
+calculation uses $l/r$. Both ratios are at most $3/5$ for large $L_0$. For $|H(I)|\le c_0x$
+with fixed sufficiently small $c_0$, the new slope lies in $[-7/4,-1/4]$ and the mean
+deviation is $O(\sqrt x)$ by the preceding maximal estimate. For larger $|H(I)|$ a bound
+$C\sqrt{Qx}$ suffices, since then it is at most $C|H(I)|/(c_0\sqrt{L_0})$. For this bound
+first fix the end components and the multiset of bulk components. The order of the latter
+is a uniform permutation. Subtract their own chord slope from their displacements,
+obtaining scalars $a_j$ of sum zero, $\sum a_j^2\le C Q x$ since $|Y_j|\le 2T_j$ and
+$T_j\le Q$. For a permutation of $m$ scalars, the partial sums $S_i$ divided by $m-i$ are a
+martingale up to half the list. The second moment of $S_i$ is $i(m-i)\sum a_j^2/[m(m-1)]$
+for $m>1$. Doob's inequality on each half, reversing the list for the second half, bounds
+the expected maximum by $C\sqrt{Qx}$. The change from the fixed end components costs
+$O(Q)$. This proves the claim in both directions.
+
+For a fixed large $D$ let $B=\{|H|\le D\sqrt x\}$ on the two sides. Both conditional sides
+of $\lambda$ give $B$ probability at least $1/2$ by the parent concentration bound. On
+$B\times B$ across the two sides the joint density relative to the product of marginals is
+bounded below by a constant depending on $D$. Indeed the ratio, in terms of the bulk
+renewal sum $U$, normalized truncated end laws $L,R$ and their convolutions on
+displacements, is
+\[
+ \frac{U(r-l,z-y)\ (L*U*R)(x,sx)}
+ {(U*R)(x-l,sx-y)\ (L*U)(r,z)} .
+\]
+The prefix and suffix probabilities cancel, including the overshoots. The numerator is
+$\ge c_D/x$ and the denominator $\le C/x$ by the uniform renewal estimates above. All gaps
+here are comparable to $x$ and at distance $O_D(\sqrt x)$ from their mean. No restrictions
+on the intervening internal components arise beyond the cutoff and displacement.
+
+Let $\mathcal E_P$ be the discrete-time Dirichlet form. Reversibility and the weighted
+arithmetic-geometric mean inequality give
+\[
+ \int f^2(1-PV/V)\,d\lambda\le\mathcal E_P(f,f).
+\]
+Indeed each term left after subtraction is a nonnegative multiple of
+$(f(i)/V(i)-f(j)/V(j))^2$. On $B^c$ the factor on the left is at least $(1-a)/2$ for large
+$D$ and it is bounded below everywhere. Subtract from $f$ its mean on $B$. On $B$ the
+integral of its square is bounded by $C_D\mathcal E_P(f,f)$, since the flow across the two
+parts of $B$ dominates a constant times the product of their marginal restrictions.
+Integrating a squared difference against that product controls both within-side variances
+and the squared difference of the means. This proves a constant Poincar\'e bound on the
+bipartite chain. Testing it with two centred unit-variance functions of the respective
+histories gives maximum correlation $\le1-c$. The sum of their two conditional expectation
+projections on centred functions has norm at most $2-c$ (apply Cauchy--Schwarz with this
+correlation to the sum of the two projected functions). Subtraction from twice the identity
+proves the split. This proof needs only the bridge inputs, so in particular it applies to
+the partial extensions of Section~\ref{s4}.
+\end{proof}
+
+\subsection{The polynomial estimate on rectangles}
+\begin{proposition}\label{poly}
+For a diagonal rectangle of width $m\le M$, height $h$ with $h/m\in[3/4,5/4]$,
+and any fixed $b_0>0$, the spin law satisfies a WPI with
+$a\le C M^{C(b_0)}$ and $\delta\le M^{-b_0}$.
+\end{proposition}
+
+\begin{proof}
+We spell out the dependence on the two endpoints, since a rectangle with
+a partially filled row or column will also be needed.
+
+The bounded end options and diamond confinement in Section~\ref{marks}
+verify both hypotheses of \cite[Remark~4.11]{GG}. In particular, at the
+supporting tilt the reference normalizer is at least $c/\sqrt m$,
+by keeping the two bounded ends and using the bulk local limit estimate.
+
+\smallskip\noindent\emph{Subdivision.} Take $Q=\lceil k\log M\rceil$ and stop at width
+$w_2=L_0 Q$ for fixed sufficiently large $L_0$. If the whole width is $O(w_2)$ use cutwidth
+directly. Otherwise condition the decorated reference law on $\mathcal G_Q$. Its omitted
+mass is $O(M^{3/2}e^{-cQ})$. At each split keep the exterior \emph{components with their
+increments, open interval marks, positions and heights}. For a parent of width $x$, the
+west and east windows have length $2x/3$ with overlap $x/3$ up to rounding. Given their
+exterior, the new bridge has the same product weights with the \emph{actual} endpoint
+displacement and the inherited end laws. For example the density of the suffix ending at a
+backward crossing $(r,y)$, relative to unconditioned backward sampling, when growing from
+the cut $(v,z)$ towards $(x,sx)$, is
+\[
+      \frac{U_{s,Q}(r-v,y-z)}
+      {(U_{s,Q}*\bar\rho^R_{s,Q})(x-v,sx-z)} .
+\]
+Here $U$ is the renewal sum, $\bar\rho^R$ the normalized truncated terminal displacement
+law or the unit mass at zero for a bulk end. This is the density used in
+\cite[Section~5.1]{GG}. Lemma~\ref{two} supplies the variance split for these histories.
+
+\smallskip\noindent\emph{Stopping.} Along each branch the child width $x'$ lies in
+$[x/2,3x/4]$. Start at slope $s=-h/m\in[-5/4,-3/4]$. Stop at the \emph{first} child of
+width $>L_0Q$ with slope at distance more than $B_0\sqrt{Q/x'}$ from $[-3/2,-1/2]$. Take
+$B_0/\sqrt{L_0}<1/8$. Parent slopes then stay in $[-13/8,-3/8]$. Since $x^\prime\le3x/4$,
+the allowed slope error increases by at least $(2/\sqrt3-1)B_0\sqrt{Q/x}$. A first
+violation therefore costs a displacement at least $cB_0\sqrt{Qx}$, of conditional
+probability at most $Ce^{-c'Q}$ by the renewal concentration bound. At depth
+$d\le\lceil\log_{4/3} M\rceil+1$ the sum of coefficients is at most $(2C_0)^d$, where $C_0$
+is the two-block variance constant. This bounds both overlap costs and the sum over first
+failures, with the conditional probabilities included. At a small leaf keep its own
+exterior and use two conditional copies. For a fixed sequence of left/right choices the
+leaf histories form a partition, so the number of their realizations never multiplies the
+cost.
+
+\smallskip\noindent\emph{Likelihood ratio.} To pass to the physical law on this auxiliary
+rectangle, $\psi=q_R/q_\infty\ge1$. The calculation of \cite[Lemma~4.3 and
+Appendix~A.4]{GG} works with $s=-h/m$ since the distance of the chord to the nearer
+horizontal side is at least $(3/4)\min(x,m-x)$. Fix $\eta=1/16$.
+By the ordered cut estimate in
+Section~\ref{s5.1}, a first vertex outside $|y-h-sx|\le R_0+\eta\min(x,m-x)$ costs
+$CM^{5/2}e^{-cR_0}$ after summation. Inside, apply the edge-deletion estimate proved in
+Section~\ref{s9.1} to the edges beyond the boundary. The vertical sides contribute
+$\sum_{d\ge0}C(R_0+d)e^{-cd}$ and the horizontal sides contribute $O(R_0)$ to the
+logarithmic density bound. Thus $\psi\le \exp(CR_0)$ there. In the comparison of
+\cite[Section~5.2]{GG} take $R_0=k_0\log M$ and then $k$ sufficiently large relative to
+$k_0$. The reference error times $\exp(CR_0)$ and the physical exceptional mass can both be
+made smaller than any prescribed fixed inverse power of $M$.
+
+\smallskip\noindent\emph{Spin comparison.} Write $\pi$ for the physical law and
+$g=\pi(f\mid\gamma)$. Centre at the reference mean of $g$ so that
+\[
+ \Var_{\bar\pi}g\le
+     e^{CR_0}\Var_{\bar\pi^\infty}g+
+     C M^{5/2}e^{-cR_0}o_f^2,
+\]
+using $Z=\sum q_R/\sum q_\infty\ge1$. Restrict the reference law to the cutoff by centering
+at the new mean, paying the omitted probability once. At a terminal leaf of the recursion
+take two conditional copies, retaining the entire exterior. The full bridge at the root was
+restricted to have at least three components. Above the stopping scale this is automatic
+from the width and cutoff. Once there are internal cuts, the remaining condition is just
+the product cutoff on individual components. Their differing portions fit a common box of
+side $Cw_2$, by cone confinement between internal renewals and by the length cutoff $Q$ at
+the true ends. Both marginals after integrating over leaf histories for a fixed sequence of
+choices are submeasures of the cutoff reference law. Its density relative to the physical
+decorated law is at most $Z/\widehat\pi^\infty(\mathcal G_Q)\le C$ by the normalizers of
+Section~\ref{s7}. Use the exterior coupling~\eqref{e5} of Section~\ref{s7} with padding
+$K_0\log M$, followed directly by cutwidth on that padded spin box. Its full inverse gap,
+uniformly over \emph{all} exteriors, is at most
+\[
+ p^{-1} L_b^2 e^{4\beta(L_b+1)},\qquad L_b=O(w_2+K_0\log M),
+\]
+by the cutwidth estimate above. There are $O(M^2)$ possible rounded box centres per branch,
+or one can use the overlap count in Section~\ref{s7}. Each such leaf contributes
+a polynomial multiple of the single-site energies plus the coupling error. More explicitly,
+the latter is $CM^4 e^{-cK_0\log M}o_f^2$ times its pair mass. The recursion coefficients
+and $e^{CR_0}$ multiply this error. Cutwidth enters only the energy coefficient. Thus after $k_0$
+choose $k$ and $K_0$ sufficiently large relative to the desired precision and the fixed
+polynomial powers in the tree. If $m\le L_0Q$ the direct whole-box cutwidth argument
+already applies. Add the conditional pure-phase fluctuations using the preliminary
+common-sign WPI and the tower inequality for single-site conditional variances. Only the
+proof of~\eqref{e5}, without~\eqref{e1}, has been used in this step.
+
+For a rounded homothetic copy only bounded sizes can fall outside the
+required aspect interval, and the direct cutwidth estimate covers these.
+In particular, at $M=O(\log n)$ the terminal cutwidth costs only a power
+of $\log n$.
+\end{proof}
+
+\section{A variance bound with pins of both signs}\label{s3}
+
+In a rectangle $R$ as in Proposition~\ref{poly}, now of width $w\le M$, set $\rho=h/w$,
+$d(x)=\min(x,w-x)$ and $F(x,y)=y+\rho x-h$. Let $P$ and $N$ be disjoint sets of plus and
+minus pins. Every vertex of $P$ must be joined in $P$ to the north or east exterior by
+nearest-neighbour steps, and every vertex of $N$ in $N$ to the south or west exterior. For
+fixed $\kappa>0$ assume
+\begin{equation}\label{e2}
+  F(z)\ge t+\kappa d(x)\quad(z\in P),\qquad
+  F(z)\le-t-\kappa d(x)\quad(z\in N).
+\end{equation}
+Write $\mu$ for the exact conditional spin law on the unfixed sites.
+\begin{proposition}[Distant pins]\label{pin}
+For any fixed $b_0>0$, $t\ge C(\beta,\kappa,b_0)\log M$ suffices for a WPI
+$(CM^{C(b_0)},M^{-b_0})$ for $\mu$, uniformly over these pins.
+\end{proposition}
+The pin event can be very rare. We compare the marginal laws of the
+open contour on a tube where its conditional likelihood is nearly
+constant, then compare their single-site energies.
+
+\paragraph{Contour probabilities.} Choose a forest of pin edges, rooted at exterior spins
+of the correct signs. The event of all pins is exactly that no dual edge crossing this
+forest occurs in the disagreement graph. Thus its conditional law is the odd-subgraph law
+on the dual graph $H$ after deletion of these edges. Let $\mathcal T$ be the event that the
+open path stays in
+\[
+   |F(x,y)|\le t/4+\kappa' d(x),\qquad \kappa'=\min(\kappa/4,1/16).
+\]
+The supporting-tilt estimate in Section~\ref{s2} and the single-cut estimate of
+Section~\ref{s5.1}, applied at the first violating vertex,, bounds the unnormalized tilted
+bad mass in \emph{either graph} by $CM^2e^{-ct}$. A path in $\mathcal T$ is at distance at
+least $ct$ from all pins, since $F$ and $d$ are Lipschitz. It survives in $H$ and
+$q_H\ge q_R$ on it. Therefore the tilted normalizer in $H$ is at least
+$(1-CM^{5/2}e^{-ct})$ times that in the original rectangle. In particular
+$\mu(\mathcal T^c)+\pi_R(\mathcal T^c)\le CM^{5/2}e^{-ct}$, increasing the lower threshold
+for $t$ if needed.
+
+Here is a useful direct density calculation. For the pin event $A$, put
+\[
+ a_*=\pi_R^+(\sigma_P=+)\,\pi_R^-(\sigma_N=-),\qquad
+ a_\gamma=\pi_R^{\Dob}(A\mid\gamma).
+\]
+On $\mathcal T$, each pinned site is on its prescribed side, by following the vertical ray
+to the appropriate boundary. Conditional on the entire contour, the two sign domains have
+the common-sign laws of Section~\ref{static}. Reveal the pins in a fixed order in each of
+these domains, and in the corresponding common-sign comparison domain with the same
+previously revealed pins. At every pin the omitted sites of the opposite side and the
+collar are at distance at least $ct-O(1)$. Indeed a ball of this radius around the pin
+inside $R$ avoids the contour. By the local TV estimate in Section~\ref{s2} each
+probability changes by at most $CM^2 e^{-c't}$, and is at least $p$. Consequently
+\[
+   |\log(a_\gamma/a_*)|\le CM^4 e^{-c't},\qquad \gamma\in\mathcal T.
+\]
+The ratio of the normalizers follows by integrating over $\mathcal T$ and using its high
+probability under \emph{both} laws. In particular on $\mathcal T$ the two marginal contour
+densities have ratio in $[1/2,2]$ for $t$ large enough. This also works when the total pin
+event itself is extremely rare.
+
+\paragraph{Transfer of energies.} Let $g(\gamma)=\mu(f\mid\gamma)$ and extend it by any
+value in the range of $f$ to missing contours. Set $G(\sigma)=g(\Gamma(\sigma))$ on $R$.
+For sufficiently large $t$,
+\begin{equation}\label{e3}
+ D^{\pi_R^{\Dob}}(G)
+ \le 2D^\mu(G)+CM^C e^{-ct}o_f^2.
+\end{equation}
+We give the locality argument because changing one spin can reconnect a long loop. Take a
+band of radius $b_1=\lfloor c_1t\rfloor$ around $\gamma\in\mathcal T$ with $c_1$ small
+enough that it is at distance at least $2b_1$ from the pins. Given $\gamma$, the original
+law and the pinned law have spin marginals on this band within $CM^4 e^{-cb_1}$ in TV by
+the same common-sign estimate, applied on the two sides. Couple them there. A flip whose
+incident dual edges avoid all vertices of $\gamma$ leaves the path unchanged. Every other
+flip is within bounded distance of $\gamma$, with identical local heat-bath probabilities
+when the band agrees. Trace the path after that flip using the fixed splitting until it
+enters the last four layers of the band, so all incident edge tests up to that stopping
+point use only coupled spins. Count such an entry as an exit.
+
+Exiting requires a connected component of the old disagreement edges outside $\gamma$ of
+diameter at least $b_1-O(1)$, since the only new edges are at the flip. Given $\gamma$ in
+the \emph{original} law these remaining edges form an even subgraph of the dual graph
+with the reserved edges removed. Adding each unoccupied edge independently with
+probability $u$ yields the free subcritical dual Fortuin--Kasteleyn (FK) Ising measure
+there, with bond parameter $2u/(1+u)$. Indeed, on an open graph $(V,E)$ with $k$
+components the number of even subgraphs is $2^{|E|-|V|+k}$. Its connectivity is bounded
+by the full dual two-point function, so the exit probability is $\le CM^4e^{-cb_1}$. If
+no exit occurs the entire new path in the two copies is identical. Sum the squared
+changes with the rate-one heat-bath probabilities and factor $1/2$, use the contour
+density ratio on $\mathcal T$, and charge its complement by the oscillation. This
+gives~\eqref{e3}. Pinned sites themselves cannot affect a good path.
+
+Finally, the variance decomposition and the comparison on $\mathcal T$ give
+\begin{align*}
+ \Var_\mu f&=\mu[(f-G)^2]+\Var_\mu G,\\
+ \Var_\mu G&\le 2\Var_{\pi_R^{\Dob}}G+CM^C e^{-ct}o_f^2,\\
+ D^\mu(G)&\le 2D^\mu(f)+2|R|\mu[(f-G)^2].
+\end{align*}
+For every possible $\gamma$ the anchored pins have their ground signs. In fact a path of
+prescribed spins to the corresponding exterior never crosses a disagreement edge.
+Conditional on $\gamma$ they are just additional common-sign pins in their respective
+domains. The preliminary common-sign WPI and variance tensorization control $\mu[(f-G)^2]$
+by a polynomial times $D^\mu(f)$ plus any fixed inverse power error. The conditional
+single-site energies average to at most the original ones by conditioning on more
+information. Apply Proposition~\ref{poly} to $G$ under the unpinned law and use~\eqref{e3}.
+First choose the rectangular WPI error smaller than $M^{-b_0-2}$, then choose $t/\log M$ to
+absorb the polynomial in~\eqref{e3}, then choose the conditional WPI precision. This proves
+Proposition~\ref{pin}.
+
+\section{A polynomial spectral gap on the auxiliary domain}\label{s4}
+
+A small WPI remainder is harmless when one changes the domain by a single
+site. We exploit this twice, first to grow the rectangle, then to impose
+the pins of the opposite sign.
+
+\begin{proposition}\label{fullgap}
+Let $R$ have aspect ratio in $[0.9,1.1]$, and impose~\eqref{e2} with $t=T\log M$ for a
+sufficiently large fixed $T$. Then on $R\setminus(P\cup N)$ the full rate-one inverse gap
+is $M^{O(1)}$.
+\end{proposition}
+
+\paragraph{Growing the rectangle.}
+For the upper extremal chain, first remove the negative pins, keeping every positive pin.
+The resulting larger process, started at plus, dominates the intended one on common sites
+by the grand coupling. To mix this larger process from plus, use deterministic censoring,
+growing southwest-anchored rectangles $[0,w_i]\times[0,h_i]$ by one site at a time, with
+the unactivated sites plus. One may take a sequence of integer dimensions tracking
+$h_i=\rho w_i+O(1)$ by adding one row or column at a time. \emph{Fill a top row from east
+to west and a right column from north to south, leaving the switching corner until last.}
+Count fixed plus pins as filled when reached. At completed dimensions the pins met so far
+are connected to the north/east exterior of the smaller rectangle by stopping their
+original connecting paths on first exit. Their signed height above the new chord is at
+least their original signed height minus $O(1)$ since
+\[
+ h_i(1-x/w_i)\le h-\rho x+O(1),\qquad \min(x,w_i-x)\le d(x).
+\]
+This remains true on the added strip, interpreting $d$ as zero to the right of the old
+rectangle. Thus Section~\ref{s3} applies with reduced $t$ and the same $\kappa$.
+
+\paragraph{The last row or column.}
+Until the last site of a row or column is filled, the two dual switches stay at the
+\emph{old} corners. The dual graph is the old rectangle with a one-unit extension along
+part of its top or right side. The old graph is a subgraph. One can see the odd-subgraph
+correspondence by viewing the unfilled sites in the completed rectangle as fixed plus and
+deleting their mutual dual bonds and their bonds to the plus exterior. At the switch this
+forces the single disagreement against the old minus side, which is removed and leaves the
+old source or sink. Equivalently, integrate the disagreement bits from the connected fixed
+exterior, using even parity around each interior face. All bulk renewal points lie in the
+old rectangle, since their backward cones contain the old source and their forward cones
+contain the old sink. Every intervening diamond therefore fits. The end laws restrict the
+two end components to the actual domain and still allow bounded inward pieces of positive
+weight. Thus \cite[Remark~4.11]{GG} applies. The exponential moments and uniform local
+limit estimates in Section~\ref{s2} are unchanged. The estimate for the density uses
+distance to the old sides as a lower bound on distance to the new boundary up to one unit,
+with at most one additional row or column. The truncated terminal pieces and the two-block
+argument apply with the old switches. The pinned argument in Section~\ref{s3} also works,
+with the good tube intersected with the domain. For a positive pin in an added strip, use
+the ray to the added plus boundary. Near the switch the margin in~\eqref{e2} excludes pins.
+Once the corner is filled, use the completed rectangle. At bounded sizes cutwidth suffices.
+
+\paragraph{One-site changes of law.}
+Given the uniform WPI at intermediate steps, each newly released spin gives density at most
+$p^{-1}$ relative to the next stationary measure, since it was fixed at plus. A bounded
+density $B_0$ and an $(a,\delta)$ WPI give TV after time $s$ at most
+\begin{equation}\label{e4}
+ \tfrac12\,B_0(e^{-s/a}+\sqrt{\delta}),
+\end{equation}
+since for the evolving density $h_s$ one has $o_{h_s}\le B_0$ and
+\[
+ \frac{d}{ds}\Var(h_s)=-2D(h_s)
+ \le -\frac{2}{a}\big(\Var(h_s)-\delta B_0^2\big).
+\]
+Use $\Var(h_0)\le B_0^2$ and Cauchy--Schwarz. Choose fixed WPI exponent, say $40$, and
+$s=C a\log M$. TV errors from previous steps add by Markov contraction. There are $O(M^2)$
+steps, and deterministic censoring bounds the true plus-start distance by that of the
+censored chain.
+
+Now impose the negative pins one at a time in rooted forest order from the south/west
+sides. The auxiliary process still dominates the intended one. Projecting the previous
+equilibrium onto the remaining sites gives a density at most $p^{-1}$ relative to the newly
+pinned law, by Bayes' rule and the finite-energy lower bound. Every intermediate set is
+anchored and obeys~\eqref{e2}, so~\eqref{e4} again has summable local errors. At the end
+the auxiliary chain is within $O(M^{-10})$ of the intended law.
+The true chain from plus has an increasing density. Its maximizing event
+for the excess over equilibrium is increasing, so the same distance bound
+holds for that chain. Reversing signs and rotating by $180^\circ$ gives the lower bound
+from the other extremal state. The expected number of disagreements in the monotone grand
+coupling is $O(M^2 M^{-10})$. Thus every initial state mixes to distance $1/4$ in
+polynomial time, which bounds the inverse gap by the same order. Indeed, for a mean-zero
+gap eigenfunction of sup norm one, starting at a point of absolute maximum
+gives $e^{-t\,\mathrm{gap}}\le2d(t)$, where $d(t)$ is the worst-case distance.
+
+\paragraph{Arbitrary domains with a common boundary sign.}
+For a common-sign domain of arbitrary shape inside a square of side $O(M)$, the matching
+extremum mixes in polynomial time as in \cite[Section~3.3]{GG}. Activate sites one at a
+time in any order, with the others held at the common sign. Every intermediate law has the
+preliminary common-sign WPI of Section~\ref{s2}. The same $p^{-1}$ density
+bound,~\eqref{e4} and censoring apply. For the other extremum first run the containing
+common-sign square. Its polynomial mixing follows by applying the four placements at the
+end of Section~\ref{s12} to the unpinned polynomial rectangle bound just proved and the
+matching extremum estimate. In this application take the enclosing rectangle side $4m$ for
+a target square of side $m$, use the equilibrium comparison error $Ce^{-cm}$ and amplify
+the polynomial quarter-mixing estimates to $m^{-10}$ by $O(\log m)$ repetitions before
+summing over sites. This gives $1/4$ mixing for large $m$. The bounded remaining sizes use
+direct cutwidth. For this amplification, if $\bar d(t)$ is the largest distance between two
+rows of the transition kernel, then $d(t)\le\bar d(t)\le2d(t)$ and
+$\bar d(t+s)\le\bar d(t)\bar d(s)$ by contraction. Repeat $O(\log M)$ times to reach error
+$M^{-20}$. Impose all the required outside pins one at a time using the preliminary
+common-sign WPI for every intermediate law. The comparison on the remaining domain is now
+from below for an all-minus start with plus exterior, or from above for the reversed case.
+This gives a polynomial full gap on every such domain.
+
+\section{Regular points of the interface}\label{s5}
+
+We now work at the outer scale $L$ of Theorem~\ref{local}. Use the equilibrium law on the
+whole square, including its interface. A box with a fixed side comparable to $n$ can be
+handled by the whole volume, so take $n>200L$ and $L$ sufficiently large. Set
+$r=\lceil A_0\log L\rceil$ for a sufficiently large fixed constant, and take $\eta=1/50$. A
+vertex visit of the open path is regular if every later visit at $\ell^\infty$ distance at
+least $r$ has displacement $(X,Y)$ with $X>0$ and $|Y+X|\le\eta X$, and the reverse
+statement holds for earlier visits. An interior corner candidate is the first visit in an
+assigned dual column. The regularity test is used only to estimate the probability that a
+trial succeeds. Section~\ref{s6} conditions solely on the spins exposed in each deterministic
+trial.
+
+\begin{lemma}\label{regular}
+Except on mass at most $Cn^C e^{-cL}$, every interval of $L$ consecutive columns contains
+at least $L/2$ regular candidates. At least one regular candidate in each interval is also
+at distance greater than $10^3d$ from every minority cluster of diameter $d\ge r$ in the
+two ground phases.
+\end{lemma}
+
+Here a minority cluster is a nearest-neighbour component of spins
+opposite to the ground sign in its domain. For a slightly tilted rectangle
+replace $|Y+X|$ by $|Y+\rho X|$, using its own aspect ratio
+$\rho\in[0.99,1.01]$ throughout. In the square $\rho=1$.
+
+\subsection{Ordered cuts and irregular visits}\label{s5.1}
+
+Put $h_*=h_{-\rho}$ and measure distance here in $\ell^\infty$. Split the open path at a
+fixed ordered list of visits. A piece with prescribed distinct endpoints of
+displacement $v$ has total tilted weight at most
+\[
+ C_*\exp\{h_*\cdot v-\xi(v)\}
+\]
+in any remaining graph, with the convention on deletions below. This is at most $C_*$, and
+is at most $C_*e^{-c|v|}$ if $v$ violates the forward slope test. The last implication uses
+strict support and compactness away from the ray $(1,-\rho)$. The constants are uniform
+over the global slopes in question. The estimates multiply with one constant per piece. We
+justify this also for trails with repeated vertices.
+
+For a subtrail $P$ write $Q^\circ(P)$ for its edges and the partners reserved at
+\emph{internal visits}. At a visit the partner pairs are $\{N,W\}$ and $\{S,E\}$. Include
+the partners of the incident edges used there. At a cut do not add the partner of the
+terminating or starting edge just because it is a terminal or initial edge. For instance
+the trail
+\[
+ (0,3),(0,2),(1,2),(1,3),(2,3),(3,3),(3,2),(3,1),(3,0)
+\]
+requires this convention at the cut $(1,2)$. Reserving the partner of the incoming west
+edge there would delete the next north edge.
+
+Remove $Q^\circ(P)$ as each piece is finished. No later edge is deleted. At a revisited
+vertex the two used pairs are disjoint. The union of the deletions is contained in
+$Q_\gamma$, so telescoping the even partition functions in the successive graphs bounds the
+full weight \emph{above} by the product with these reduced deletions. For each piece with
+distinct endpoints, its own edges decompose as just the indicated path. At an endpoint
+visited twice the through-pair remains paired and the terminating or starting edge is the
+singleton. Thus its factor
+\[
+ u^{|P|}\frac{Z_0(H'\setminus Q^\circ(P))}{Z_0(H')}
+\]
+is at most $(1+u)^8 q_{H'}(P)$ by edge addition for the missing endpoint reservations. This
+proves the displayed estimate by summing the two-point bound. For a gap returning to its
+starting vertex, its edges have even parity. Its factor sums to at most eight by counting
+even configurations on $H'$. Given such a configuration containing the trail with all extra
+internal reservations absent, the first directed edge and the choice of which return to
+stop at determine the trail using the splitting. There are at most four choices at the
+start and at most two returns. An empty gap costs one. Summing first over the last piece
+given earlier deletions, then backwards, gives the product estimate, also when the precise
+visit indices were not prescribed.
+
+A bad candidate $i$ has a witness interval from $i$ to the \emph{first} offending visit $j$
+in one of the two time directions. Reverse displacements for a backward test. Let
+$D=|v_j-v_i|\ge r$ and $R$ be the maximum distance from $v_i$ reached on this interval,
+with $v_i$ the spatial vertex of visit $i$. We obtain a factor $e^{-cR}$ in either of two
+cases.
+
+\begin{itemize}
+\item If $R\le 4D$, retain the two endpoints in path order. Their forward displacement
+violates the slope test.
+\item If $R>4D$, also retain a visit attaining $R$. Both consecutive displacements in path
+order now have norm at least $3R/4$. They cannot both pass the slope test since the sum of
+their positive horizontal projections would exceed $D$. This gives the same charge, up to
+constants.
+\end{itemize}
+
+A union bound over the polynomially many pairs or triples of vertices, allowing
+unrestricted initial and final gaps, rules out any such witness of radius $\ge L$ for cost
+$Cn^C e^{-cL}$ after division by the tilted normalizer. Also rule out \emph{any} ordered
+pair of visits at distance $\ge L$ failing the slope test by the same estimate. Hence all
+visits whose columns differ by $O(L)$ lie within $O(L)$ of one another.
+
+If at least $L/2$ candidates in an interval are bad, choose disjoint witness intervals in
+path time greedily by decreasing $R$. Every discarded interval intersects a chosen one of
+at least its radius. The two candidate vertices are then within twice that chosen radius by
+the triangle inequality through a common visit. Distinct candidates have distinct columns,
+so the sum of selected radii is at least $c_0 L$. Count their pairs or triples \emph{in
+path order} in a single $O(L)$ box whose location costs at most $Cn^2$. There are at most
+$(CL^7)^j$ lists for $j$ witnesses, even recording integer radii. Their total tilted weight
+per list is at most $C^{j+1}\exp(-c\sum_i R_i)$ by the ordered-cut bound. Half the
+exponential absorbs the list count and a geometric sum over $j$ as soon as $A_0$ is large.
+The other half gives $e^{-c'L}$. A union bound over column intervals costs only $n^{O(1)}$.
+This argument never estimates the length of a winding excursion by its diameter.
+
+\subsection{Minority clusters near the corners}\label{s5.2}
+
+Conditional on the complete contour, take nearest-neighbour clusters of spins opposite to
+the ground sign separately in each of its two sign domains. A prescribed site belongs to
+such a cluster of diameter $\ge d$ with probability at most $Ce^{-cd}$ uniformly in the
+domain. One direct justification is domination by a containing common-sign square with the
+same sign. In that square a minus cluster under plus boundary reaching distance $d/2$ from
+the site has an outer dual circuit enclosing the site of diameter at least $d/2-O(1)$. The
+even disagreement graph is contained in the free subcritical dual FK graph. Sum its
+two-point bound over possible pairs of vertices realizing the diameter of a surrounding
+circuit, in dyadic diameter ranges. The polynomial number of choices in each range is
+absorbed by the exponential. Reverse signs for the other phase. For prescribed sites
+required to be in distinct clusters with specified lower bounds on their diameters, the
+bounds multiply. Reveal one whole cluster and its nearest-neighbour boundary at a time. The
+remaining sites again have the same sign boundary. This uses the domain Markov property,
+allowing the next cluster to be exposed only when its prescribed site was not already
+removed.
+
+Reject a corner if some such cluster of diameter $d\ge r$ comes within $10^3d$ of it.
+Clusters of diameter $\ge L$ anywhere cost $\le Cn^2e^{-cL}$. Otherwise a cluster can
+reject at most $C d$ candidates, by projection onto the horizontal axis. Rejecting all
+regular candidates in an interval requires distinct clusters of summed diameter at least
+$cL$. They have witnesses in one box of side $O(L)$ by Section~\ref{s5.1}. Given the
+contour, count one site per cluster and its integer diameter, at most $(C L^3)^j$ choices
+for $j$ clusters. The product bound and $r=A_0\log L$ absorb this count just as in
+Section~\ref{s5.1}. This proves Lemma~\ref{regular}, with an additional global bound on all
+minority diameters by $L$ on the same good event.
+
+\section{Proof of the local variance comparison}\label{s6}
+
+Keep the box $B$ fixed and regard it as contained in a box of side $L$ in the volume. A
+clipped box is allowed. We describe a polynomial list of deterministic trials. A trial may
+look only at sites outside $B$. It must abort before requesting a site of $B$. All
+unexplored sites in a successful trial retain their full Ising law with precisely the
+revealed exterior. To prove existence of a successful trial we may inspect the entire
+sample. In the variance bound we condition only on spins read by a fixed trial.
+
+\paragraph{Where to try.} If the open contour comes within $4L$ of $B$, choose such a visit
+$z$. For the NW corner take a regular, cluster-clear candidate $a$ between $20L$ and $30L$
+columns to its left. If fewer than $31L$ columns are available on that side take the true
+global NW switch. Choose $b$ to its right in the same way, using the SE switch if
+necessary. At most one switch is global. The two local corners occur in path
+order with $z$ between them, by regularity in both directions. If one corner is global, regularity of
+the other controls their displacement. The rectangle $R$ with these opposite corners has
+aspect ratio in $[0.9,1.1]$, side lengths $O(L)$ and lies in $B^{+K_{\rm loc} L}$ for a fixed
+$K_{\rm loc}$. Every nonphysical side is at distance at least $10L$ from $B$. These assertions
+follow from the slope interval in Section~\ref{s5} and the $4L$ allowance. All choices can
+be covered by trying every such pair of dual corners in $B^{+K_{\rm loc} L}$, at most $C L^4$
+choices. A global switch supplies two physical sides with their actual signs.
+
+\paragraph{What is explored.} Around each nonglobal switching corner put a square of radius
+$s_0=10^4r$. Ignore the inside of these corner squares during exploration. From every
+nonphysical north or east side reveal the first interior layer outside the corner squares.
+From a minus spin continue by nearest-neighbour exploration in $R$ off the corner squares,
+revealing also the first plus vertices at which exploration stops. Call the resulting set
+$P$. Use the opposite exploration from nonphysical south and west sides to get $N$. No
+exploration is needed along a physical side that already has the desired sign. Abort on a
+request in $B$, a conflict of the two sets, or failure of~\eqref{e2} with $\kappa=1/10$ and
+$t=T\log M$, where $M=C_* L$ bounds the rectangle size. Take $A_0$ large compared with $T$.
+The sets are anchored, since every revealed vertex has a path of revealed vertices to its
+starting side.
+
+Here is why the trial supplied by Section~\ref{s5} succeeds. On the top side at distance
+$d_0\ge s_0-O(1)$ from $a$, the ground spin is plus, and the ball of radius $d_0/10$ about
+the starting spin misses the contour. In fact a path point with horizontal displacement
+near $d_0$ must be later and has fallen by at least $0.85d_0-O(1)$ for displacements in
+that ball. The upward ray also misses the contour. On the west side use the leftward ray
+from a point $d_0$ below $a$. Both arguments follow directly from the two-sided slope test.
+Rotate at $b$ for the other two sides. At every seed, an opposite-sign cluster has diameter
+less than $d_0/100$ by clearance, since a cluster violating this has diameter $\ge r$ and
+reaches within $2d_0$ of the corner. Hence the exploration from that seed stays in its
+ground phase and within $d_0/100+1$. In particular it cannot join the open interface. At a
+top or bottom seed the signed distance in the $F$ coordinate is at least $0.9d_0-O(1)$, and
+at a west or east seed at least $d_0-O(1)$. Throughout its exploration $d(x)\le 1.02d_0+2$.
+This proves~\eqref{e2}. The additional global bound by $L$ on diameters keeps the
+exploration away from $B$. For large $L$, $s_0=o(L)$.
+
+\paragraph{Cost with the true boundaries.} Reveal also the sites outside $R$. The law on
+$U=R\setminus(P\cup N)$ has the actual exterior spins. Although the observed sets $P,N$ can
+each contain spins of both signs, an edge from $U$ to $P$ sees a plus spin by the stopping
+rule, and one to $N$ sees a minus spin, except at the corner squares. For the comparison
+law of Section~\ref{s4} on exactly $U$, assign plus to every site of $P$ and minus to every
+site of $N$, with the two prescribed Dobrushin arcs outside $R$. Only interactions with at
+least one endpoint in $U$ affect either law on $U$. The only possible discrepancies with
+the law of Section~\ref{s4} are bonds across corner-square perimeters and bonds from the
+corner squares to the exterior of $R$. There are at most $C s_0$ such bonds because the
+discrepancy is confined to perimeters. Edges internal to the unexplored corner squares stay
+unchanged. If $m_0$ boundary bonds differ, the density ratio in either direction is at most
+$e^{4\beta m_0}$, including normalization. A comparison of variances by centring and of
+single-site conditional variances by their minimizing exterior-measurable predictors costs
+at most $e^{8\beta m_0}$. Thus the actual domain has full inverse gap at most $L^{O(1)}$.
+No still-mixed region has been assigned a common-sign law.
+
+\paragraph{No crossing.} If there is no contour within $4L$ of $B$, the ground sign in
+$B^{+2L}$ is constant and any physical neighbours there have that same sign. Try both signs
+on this clipped box, accepting only if the physical signs agree. Explore from its
+nonphysical sides as above, without corner omissions. With the global diameter bound, the
+trial of the ground sign stops before $B$ with an actual common-sign boundary. Apply the
+last paragraph of Section~\ref{s4}. This argument alone proves the version of~\eqref{e1} on
+a common-sign domain of arbitrary shape by exploring only on artificial sides. Missing
+sites of that domain are genuine fixed neighbours. No crossing trial is needed in this case.
+
+\paragraph{Averaging.} For a deterministic trial, the event of success is determined by the
+revealed sites, and the history is measurable outside $B$. On success take as centre the
+conditional mean given that history. The integral of $\Var(f\mid\sigma_{B^c})$ over success
+is bounded by the integral of the variance given the history. Apply the preceding inverse
+gap. Summing the conditional energies costs at most $D^\pi_{B^{+K_{\rm loc} L}}(f)$ per trial
+before multiplication by the gap, since the heat bath at each unexposed site is unchanged.
+Sum over at most $C L^4+2$ trials, \emph{without} conditioning on the failure of any
+earlier trial. If no trial works, charge $o_f^2$ times its probability, bounded by
+Section~\ref{s5}. This proves~\eqref{e1} in the stated range. Bounded $L$ can be covered by
+enlarging constants. If $n\le 200L$, Section~\ref{s4} on the whole rectangle suffices.
+This completes the proof of Theorem~\ref{local}.
+
+\section{From marked windows to spin variances}\label{s7}
+
+Write $g(\gamma)=\pi(f\mid\gamma)$. The following argument applies to \emph{any} family of
+paired path updates with both path marginals bounded as submeasures by the physical contour
+law. It also explains how to use fixed cut marks without asserting an independence property
+in finite volume.
+
+Let $M_j$ be a nonnegative pair measure on paths for each horizontal window $j$ of width
+$w$, with each marginal bounded by $\bar\pi$ (a common marginal bound $b\bar\pi$
+multiplies the final estimate by $b$). On its good pairs, the paths differ only inside a
+box of side $Cw$ at
+horizontal distance at most $Cw$ from $j$. Suppose the sum of bad pair masses is $\Delta$.
+Take $w=C_A\log n$ or larger. One may enlarge the boxes by an additional $b_2=K_A\log n$.
+For each good pair use a deterministic containing square $B$ of side $L=O(w+b_2)$, centred
+on the lattice up to rounding, including this padding. The two ground signs agree outside
+the unpadded box because the two paths there agree and the symmetric difference is a union
+of closed contours inside the box. The corresponding conditional pure domains can differ
+only inside the box and its bounded collar. The common-sign local TV estimate of
+Section~\ref{s2} gives a coupling of $\pi(\cdot\mid\gamma)$ and $\pi(\cdot\mid\gamma')$
+agreeing on $B^c$ except for probability $C n^4e^{-c b_2}$. Couple the exteriors maximally
+and complete the two interiors with their true conditional laws. For
+$m_B=\pi(f\mid \sigma_{B^c})$, Jensen gives
+\begin{equation}\label{e5}
+ (g(\gamma)-g(\gamma'))^2
+ \le 2\pi[(f-m_B)^2\mid\gamma]+2\pi[(f-m_B)^2\mid\gamma']
+       + Cn^4e^{-cb_2}o_f^2 .
+\end{equation}
+On agreement the same exterior predictor $m_B$ cancels in the difference. On failure we
+bound the difference by $o_f$. This avoids paying the full conditional variance once per
+window.
+
+For fixed $j,B$, integrate~\eqref{e5} using the marginal submeasure bounds. It costs at
+most $4 V_B^\pi(f)$, plus the indicated exceptional term integrated against the pair mass.
+For one window at each integer column and fixed box side, a site lies in at most $O(L^2)$
+enlarged boxes by counting centres, with $O(L)$ possible $j$ for each center. The number of
+$(j,B)$ pairs is at most $C n^2 L$. Applying~\eqref{e1}, with sufficiently large constant
+in $L$ and then in the padding, gives
+\begin{equation}\label{e6}
+ \sum_j \tfrac12\,M_j[(g-g')^2]
+ \le C L^{C+3} D^\pi(f)+(\Delta+C n^{C+2}L e^{-cL}+C n^5e^{-cb_2})o_f^2 .
+\end{equation}
+The bound also applies to a family consisting of the two end windows. In the purely local
+use in Section~\ref{s2} take $n$ there to be the auxiliary size $M$ and use cutwidth
+$p^{-1}L^2 e^{4\beta(L+1)}$ directly in~\eqref{e5} \emph{instead of~\eqref{e1}}. This gives
+an independent route from the rectangular interface WPI to the spin WPI, avoiding any
+circular use of Section~\ref{s4}.
+
+More explicitly, on the full decorated space with law
+$\widehat\pi(\gamma,\mathfrak n)=\bar\pi(\gamma)\mathcal P_\gamma(\mathfrak n)$, let $H$
+record all exterior renewal components, their increments, marks and actual cut coordinates.
+For any additional event $A$, the flow
+\begin{equation}\label{e7}
+ \widehat\pi(dH)\widehat\pi(A\mid H)
+   \widehat\pi(dz\mid H,A)\widehat\pi(dz'\mid H,A)
+\end{equation}
+projects on each path coordinate to a submeasure of $\bar\pi$. The same holds with the two
+copies from different kernels if both marginal inequalities are checked. For the physical
+law one cannot in general factor even the two exterior strings across fixed marked cuts, as
+Appendix~\ref{appA} demonstrates. A reference flow using $\widehat\pi^\infty$ has marginals
+bounded by $Z\bar\pi$, $Z=\sum q_R/\sum q_\infty$, because $q_R\ge q_\infty$. The bound
+$Z\le C$ follows since the numerator after tilt is at most the tilted full dual
+correlation, bounded by $C/\sqrt n$ by the full-lattice Ornstein--Zernike upper bound, and
+the denominator is $\ge c/\sqrt n$. Keeping both marks and heights in~\eqref{e7} is
+essential. Replacing the conditional law by independent unmarked increments would not
+give~\eqref{e7}.
+
+A bulk resampling has both paths inside the same endpoint rectangle by the cones. Its width
+is at most $w$ and its height at most $2w$. At a terminal window, a genuine boundary piece
+of length at most $Q_{\rm end}$ adds at most $Q_{\rm end}$ to the vertical span. Under the
+reference law the total exception for pieces longer than $Q_{\rm end}$ is
+$Cn^{3/2}e^{-cQ_{\rm end}}$, by \cite[Lemma~4.13]{GG}. For the physical law it is bounded
+by $Cn^{5/2}e^{-cR_0}+e^{CR_0} Cn^{3/2} e^{-c'Q_{\rm end}}$ by the likelihood estimate in
+\cite[Lemma~4.3]{GG}, first taking $R_0$ and then $Q_{\rm end}$ large multiples of
+$\log n$. A window without a resampled portion contributes zero. These bounds cover the end
+cases of Section~\ref{s2} as well. Equations~\eqref{e1} and~\eqref{e5}--\eqref{e7} give the
+desired local spin comparison for the actual logarithmic mixed boxes.
+
+\subsection{Two logarithmic scales}
+
+Fix $A>0$. Under the physical decorated law, in each integer window $[j,j+w]$ retain as
+cuts the first and last genuine renewal there. Include the true corner as a cut for a
+terminal window, with its actual end type. Reveal the exterior marked strings and both cut
+positions, using the convention of Section~\ref{s2}. If there is no nonempty interval
+between distinct such cuts, reveal the entire sample. Call this information $\mathcal H_j$.
+For $w=\lceil c_A\log n\rceil$, and all sufficiently large $n$, we obtain
+\begin{equation*}\tag{7a}\label{e7a}
+ \sum_{j=0}^{n-w}\EE_{\widehat\pi}
+   [\Var_{\widehat\pi}(g(\Gamma)\mid\mathcal H_j)]
+ \le C_A(\log n)^{C_{\beta,A}}D^\pi(f)+n^{-A}o_f^2 .
+\end{equation*}
+Indeed the pair flow of each conditional variance uses~\eqref{e7} with the full event.
+Between two internal cuts it is confined to a diamond. When one cut is the true NW corner,
+the whole varying prefix lies in the backward cone of the internal cut and in $x\ge0$, so
+even a winding prefix lies in height $2w$. At the SE corner use the forward cone and
+$x\le n$. This particular choice of histories therefore has $\Delta=0$ in~\eqref{e6}. The
+more general terminal tail estimate above is useful when one also needs control of the
+location of the renewal points themselves, as in Section~\ref{s9.1}.
+
+Use $b_2$ a sufficiently large multiple of $\log n$ and a fixed padded side
+$L=O_A(\log n)$, enlarging the multiplicative constants until both error terms
+in~\eqref{e6} are $\le n^{-A}/2$. The enlarged domain from Section~\ref{s6} has width
+$M=O(L)$. At the inner split the parent still has the two Dobrushin arcs. Its ordinary
+unpinned comparison retains both marks and heights at every cut, with a terminal spin width
+$L_b=O_{\beta,A}(\log M)=O_{\beta,A}(\log\log n)$. The full cost before any local
+polynomial factors is at most
+\[
+ p^{-1}L_b^2 e^{4\beta(L_b+1)}
+ \cdot (2C_0)^{\lceil\log_{4/3} M\rceil+1}
+ \cdot e^{C R_0+8\beta m_0}
+       \le M^{O_{\beta,A}(1)} ,
+\]
+where $R_0,m_0=O(\log M)$. The further costs of the local gap conversion, the $O(L^4)$
+deterministic trials and the $O(L^3)$ window/center multiplicity are polynomial in $L$. The
+inner error has already been removed by the gap conversion in Section~\ref{s4}. In
+particular~\eqref{e7a} does not depend on multiplying $n$ by an inverse power of $\log n$.
+The estimate therefore allows correlations between the two ends of the physical path.
+
+\section{Variance and mixing within a single phase}\label{s8}
+
+\begin{proposition}[Single phase]\label{pure}
+In a domain with a common boundary sign inside a box of side $O(N)$, for $C\log N\le l\le N$,
+\begin{equation}\label{e8}
+ \Var f\le l^{O(1)}D(f)+C N^C e^{-cl}o_f^2.
+\end{equation}
+\end{proposition}
+Here and in what follows a sufficiently large constant can be used in front of $\log N$.
+
+\paragraph{Two explorations.}
+We adapt the bisection in \cite[Section~3.2]{GG}. We take plus exterior for definiteness
+and use nearest-neighbour clusters throughout. For a free set $U$ in a deterministic parent
+rectangle let the good event be that every minus cluster in $U$ has diameter at most $l$.
+Its complement under the unrestricted law has mass $\le CN^2e^{-cl}$ by Section~\ref{s5.2}.
+Split the longer side of length $m\ge 100l$ in its middle third with overlap $4l+O(1)$. For
+each of the two children expose all spins in the parent outside the child, the complete
+minus clusters meeting that exterior and their first layer of plus neighbours. Call the two
+possible histories $I,J$. A history is determined by its revealed spin values. There can be
+no edge from any revealed minus spin to an unrevealed site. The remaining domain therefore
+has plus boundary. No remaining minus cluster can join an exposed one, so the conditional
+law under the good restriction is exactly the good restriction in the remaining domain.
+
+On the good event either history is a function of its deterministic exterior thickened by
+$l+1$. These two deterministic regions are at distance $\ge l$. Extend each function to
+arbitrary inputs by stopping with a failure symbol if it needs to read farther. Given
+either history under the good restriction, the law of the opposite history changes by at
+most $\eta=CN^4e^{-cl}$ in TV between any two such histories. Indeed removing the
+restriction in either new domain costs $\le CN^2 e^{-cl}$. The remaining comparison uses
+Section~\ref{s2} on the opposite deterministic region because the domains differ only in
+the first thickened region. This works uniformly in the location of the split and the shape
+of $U$.
+
+Keep the factor $1+O(\eta)$ in the variance split. On centred functions of one history the
+composition of the two conditional expectation projections has sup-norm contraction at most
+$(2\eta)^2$, by applying the oscillation bound in both directions. On that space the
+sandwich of the two projections is positive self-adjoint, so the maximum correlation is
+$\le 2\eta$. The sum of the two projections on centred functions has norm $\le1+2\eta$, by
+applying the correlation bound to the two projected functions. Subtracting from twice the
+identity gives the split with factor $(1-2\eta)^{-1}$.
+
+\paragraph{Averaging the split location.}
+Average over the integer split in the middle third of the longer side independently at each
+node. The rectangles, including which side to split, can be fixed independently of the
+revealed spins. A specified site in the parent belongs on average to at most $1+C l/m$
+children. Every two levels reduce the longer side by a factor at most $3/4$. Along a branch
+$\sum l/m=O(1)$ up to the stopping size $100l$. Hence the expected leaf multiplicity at any
+specified site is bounded by a constant. Formally, follow a uniformly selected containing
+child after biasing each split by its number of containing children, and multiply by the
+mean number at each step. The product is bounded by $\exp(C\sum l/m)$, also when the depth
+varies. The factors $(1-2\eta)^{-1}$ have bounded product since the depth is $O(\log N)$.
+The total number of geometric nodes is at most polynomial in $N$. For each fixed geometric
+branch one integrates all histories along it against the original good law. This is
+iterated conditioning, so their number never enters the coefficient.
+
+For each deterministic branch, the terminal histories determine all spins outside its
+rectangle. Bound the averaged variance at the leaf by the good-law conditional variance
+given just this exterior. More explicitly, with good event $\mathcal A$, conditional law
+$\mu_{\mathcal A}$, and $\mathcal F$ the exterior of that deterministic leaf, this last
+step uses
+\[
+ \mu(\mathcal A)\,\mu_{\mathcal A}[\Var_{\mu_{\mathcal A}}(f\mid\mathcal F)]
+ \le \mu[1_{\mathcal A}(f-\mu(f\mid\mathcal F))^2]\le
+ \mu[\Var_\mu(f\mid\mathcal F)] .
+\]
+At the root, centring at the good mean adds at most $\mu(\mathcal A^c)o_f^2$. Now apply
+the common-sign part of~\eqref{e1} to the terminal rectangle. An enlarged terminal box
+covering a given site is counted at most $O(l^2)$ times in expectation by summing the
+preceding multiplicity over the $O(l^2)$ nearby sites. The sum of the exceptional terms is
+$CN^C e^{-cl}o_f^2$. This proves~\eqref{e8}. In particular,~\eqref{e8} applies separately
+to the two sign domains \emph{given the whole interface}, and their conditional single-site
+energies average to at most $D^\pi(f)$.
+
+\subsection{Two short evolutions in the pure phase}
+We will need two consequences with error $N^{-B}$ for each fixed $B$
+and duration $(\log N)^{O_B(1)}$.
+
+\paragraph{Matching initial condition.} In a common-sign domain, the chain from the
+matching extremum reaches this accuracy. At a given site use the chain in its $C_B\log N$
+neighbourhood with fixed matching exterior. It bounds the full chain on the extremal side.
+Its full gap is inverse polynomial in $\log N$ by Section~\ref{s4}, so it mixes to the
+required precision in a power of $\log N$, even paying the logarithm of the inverse minimum
+mass. The equilibrium discrepancy at the site is exponentially small in the radius by
+Section~\ref{s2}. Use the monotone coupling with stationarity and sum over sites.
+\paragraph{Imposing additional pins.} Starting at common-plus equilibrium, one can impose
+\emph{any deterministic list} of new plus pins, and obtain the new equilibrium to the same
+accuracy, by a deterministic schedule of total duration a power of $\log N$. At each stage
+project to the remaining sites and keep the new pins fixed. With a single new pin the
+density is at most $p^{-1}$ and~\eqref{e4},~\eqref{e8} give a common duration
+$\tau=(\log N)^{O_B(1)}$.
+
+For many pins, colour the sites by their two coordinate residues modulo
+$D_0=\lceil C_B(\tau+\log N)\rceil$ and pin one class simultaneously. At a site $x$ compare
+with the experiment imposing just the nearest new pin of that class, or none if none is
+within $D_0/3$. All other changes are at distance at least $D_0/3$. The two chains agree at
+$x$ up to an error $N^{-B-10}$ by finite propagation, and the two equilibria agree there to
+this accuracy by Section~\ref{s2}. The finite propagation bound used here and below is the
+union bound $\sum_{j\ge r}(4e\tau/j)^j$ on time-ordered nearest-neighbour clock paths of
+length at least $r$. From exact old equilibrium the projection is stochastically below the
+new equilibrium by FKG. The monotone grand coupling thus turns the one-site discrepancies
+into a TV bound by summation. Errors from starting a stage in an approximate law add by
+contraction over $D_0^2$ stages. Increasing the single-site precision proves the assertion.
+The schedule is used as a comparison process, without altering the clocks of the target
+chain.
+
+\section{A weak Poincar\'e inequality with a diffusive coefficient}\label{s9}
+
+We now give the quantitative version needed for a cold initial state. Throughout the rest
+of the upper-bound proof $N$ is the top side parameter. Put
+\[
+ K_N=\lceil e^{\sqrt{\log N\log\log N}}\rceil,\quad Q=K_N^{16},\quad
+ L_*=Q^6,\quad k=K_N .
+\]
+We abbreviate $K_N$ to $K$ below, distinct from the fixed enlargement constant $K_{\rm loc}$
+of~\eqref{e1}. All statements using these parameters are for sufficiently large $N$,
+depending on $\beta$. Every fixed power of $K$ is $N^{o(1)}$. We use $k=K$ for the number
+of subintervals in a bridge split and $K$ for the spatial scale ratio in Section~\ref{s10}.
+These are separate operations. This choice gives one explicit expression for all the
+subpolynomial costs.
+\begin{proposition}\label{precise}
+For diagonal rectangles of width $w\le N$, aspect ratio in $[0.99,1.01]$, we obtain
+\begin{equation}\label{e9}
+ \Var_{\pi} f
+ \le w^2 K^{O_\beta(1)}D^\pi(f)+e^{-K^{15}}o_f^2.
+\end{equation}
+\end{proposition}
+For $w\le K^{100}$ we use the ordinary polynomial gap of Section~\ref{s4}. The argument
+for~\eqref{e9} below treats the other widths. The very small remainder is important.
+Inverse-polynomial precision alone would not suffice at the later warm start.
+
+\subsection{Averaging the two boundary densities}\label{s9.1}
+
+Use the physical and reference decorated laws $\nu,\nu_0$ of Section~\ref{s7}. They have
+likelihood ratio $\psi/Z$ with $1\le Z\le C$. Put $v=4Q$. Keep the entire decorated middle,
+including the components crossing the columns $v,w-v$ (use start $\le$ cut $<$ end), and
+both absolute cut positions. Call this information $H$. Declare the middle good when the
+crossings are distinct internal components, the initial and final points $p_1,p_2$ of the
+retained string have horizontal distances in $[v/2,v]$ from the respective outer corners,
+and the two outer displacements have slopes in $[-1.3,-0.7]$. For an exceptional
+decomposition just declare failure. The total physical failure probability is
+$\le CN^C e^{-cv}$. Large components are handled using the terminal tail estimate of
+Section~\ref{s7} with likelihood parameter a sufficiently small fixed multiple of $v$. An
+offending slope at distance at least $v/2$ costs $Ce^{-cv}$ in tilted weight by strict
+convexity and a cut at that vertex. Sum over its possible positions and divide by the
+normalizer. Horizontally and vertically the retained middle stays at distance $\ge c v$
+from the physical boundary by cone confinement. Each discarded end fits its own corner box
+of side $O(v)$.
+
+On every good $H$,
+\begin{equation}\label{e10}
+                 1\le\EE_{\nu_0}[\psi\mid H]\le C v.
+\end{equation}
+Here are details for the upper bound. Cut $\gamma=\alpha\circ\zeta\circ\omega$ at
+$p_1,p_2$. At a cone point the incoming west and outgoing east edges use different
+reservation pairs, and the reservation sets concatenate. For $J=R$ or the infinite lattice,
+$q_J(\gamma)$ is between the product $q_J(\alpha)q_J(\zeta)q_J(\omega)$ and a fixed
+constant times it. The lower bound follows from successive deletions. For the upper bound,
+changing the domain by deleting earlier reservations changes the log weight of a later
+piece by at most
+\[
+   C\sum_{z\ {\rm on\ the\ later\ piece}}e^{-c\,{\rm dist}(z,\ {\rm deletions})}.
+\]
+To prove this estimate telescope the edge-addition formula over the reserved edges of the
+later piece and bound the influence of remote deletions on each dual two-point function. To
+see the uniformity on subgraphs, interpolate the remote couplings from zero to their full
+value. The derivative is a truncated four-spin expectation, bounded by the sum of the two
+cross products of correlations by the zero-field Lebowitz inequality~\cite{Leb}. GKS bounds
+the factors by the full subcritical correlations. Summing over deleted edges gives the
+displayed estimate with a reduced $c$. At horizontal distance $j$ to the right of a cut
+there are $O(j+1)$ vertices in its forward cone, and every earlier deletion lies to the
+left up to bounded padding. The sum is bounded.
+
+For the four-spin bound one may expand every bond exponential in nonnegative integer
+currents with factorial denominators. In the product of a four-source and a sourceless sum,
+one specified source connects in the union to at least one of the other three by parity.
+For each such choice switch the colours along a connecting path selected from the uncolored
+union of labelled edge copies. This preserves the union and matches the restricted sum to a
+sub-sum of the product with the sources paired in that way. The binomial counts of
+colourings give precisely the factorial weights. Summing the three bounds and subtracting
+the direct pairing gives the required two cross products. Coincident or adjacent edges can
+instead be bounded trivially at bounded distance. The same argument gives
+$q_R(\zeta)/q_\infty(\zeta)\le\exp(CN^2 e^{-cv})\le 2$.
+
+Given $H$ under $\nu_0$, the two remaining ends have the reference product bridge laws,
+retaining the appropriate boundary weights. This follows by telescoping the closed interval
+factors at the two true renewal cuts. The possible exterior marks within either end sum
+back to its undecorated $q_\infty$ weight, or a subweight when restricted. Indeed a cone
+point in a prefix ending at a renewal remains a cone point after any compatible
+continuation, by transitivity of the cones. The analogous assertion holds on the right. At
+the \emph{actual slope of each end} its tilted reference normalizer is at least $c/\sqrt v$
+by the one-boundary renewal lower bound. The corresponding sum multiplied by $q_R/q_\infty$
+is at most one by the raw two-point bound. Multiplication gives~\eqref{e10}. The argument
+only uses independence in the decorated reference measure.
+
+To pass variances, for good $H$ put $m(H)=\nu[g\mid H]$ and $b=\nu_0[g]$. Then
+\[
+ |m(H)-b|^2\le 2\nu_0[(g-b)^2\mid H]+2\nu_0[(g-m(H))^2\mid H].
+\]
+The density of the physical $H$-marginal is at most $Cv$ there, and the reverse conditional
+density $d\nu_0(\cdot\mid H)/d\nu(\cdot\mid H)$ is at most $Cv$ by $\psi\ge1$. Thus
+\begin{equation}\label{e11}
+ \Var_\nu g\le Cv\Var_{\nu_0}g+
+ Cv\EE_\nu[1_{\{H\ {\rm good}\}}\Var_\nu(g\mid H)]
+       +CN^C e^{-cv}o_f^2 .
+\end{equation}
+For the second term apply~\eqref{e5} on the union of the two padded end boxes. Given the
+exterior they are independent spin blocks because they are separated by more than one
+lattice edge. Variance tensorization and~\eqref{e1} bound that term by
+$K^{O(1)}D^\pi(f)+CN^C e^{-cQ}o_f^2$. This endpoint averaging avoids paying the supremum of
+$\psi$, which would be exponential in the requested precision.
+
+\subsection{A growing number of cuts}\label{s9.2}
+
+\paragraph{Renewal mass at moderate deviations.}
+We give the quantitative argument for the actual marked marginals because it is necessary
+to control both the growing number of cuts and errors below every inverse power. Condition
+the reference law on $\mathcal G_Q$. The discarded mass is $CN^{3/2} e^{-cQ}$. For each
+bridge reached below, translate the initial height to zero, write its displacement as
+$(x,sx)$ and use $s\in[-5/4,-3/4]$. A terminal end retains its true truncated end law. Bulk
+steps have the truncated, tilted law $p_{s,Q}$ of Section~\ref{s2} with mean slope $s$. Write
+\[
+ \mu=\EE T,\qquad v_s=\frac{\EE(Y-sT)^2}{\mu}.
+\]
+These numbers and their reciprocals are uniformly bounded. The laws have a uniform
+exponential moment and positive masses uniformly bounded below at $(1,0),(2,-1),(2,-2)$. We
+use the following local estimate for a gap of horizontal length $X\ge Q^5$ and displacement
+$(X,Y)$, including either or both normalized end laws when present. For
+$|b|=|Y-sX|\le C\sqrt{kQX}$ its renewal mass is
+\begin{equation}\label{e12}
+ \frac{\exp(-b^2/(2v_s X))}{\mu\sqrt{2\pi v_s X}}\,
+ \exp\!\left[O\!\left((1+(kQ)^{3/2})/\sqrt X\right)\right].
+\end{equation}
+For the bulk renewal series take the coefficient of $z^X$ in
+$(1-\EE[z^T e^{i\theta Y}])^{-1}$ and use Fourier inversion in the vertical coordinate.
+Uniform exponential moments give an analytic neighbourhood. On $|z|\le1$ the only
+singularity for $-\pi\le\theta\le\pi$ is $(z,\theta)=(1,0)$ by the three step vectors.
+Compactness of the family including $Q=\infty$ and the uniform simple derivative $\mu$
+give a uniform contour outside the unit disk away from the origin in $\theta$. Near the
+origin
+there is just the simple pole $z=\exp(-\lambda(i\theta))$ with
+$\lambda(i\theta)=is\theta-v_s\theta^2/2+O(|\theta|^3)$. Its coefficient is
+$(\mu^{-1}+O(|\theta|))\exp(X\lambda(i\theta))$ plus an exponentially small remainder from
+the outer circle. At the mean, scaling $\theta$ by $1/\sqrt X$ gives relative error
+$O(X^{-1/2})$ by the integral of $(|\theta|+X|\theta|^3)e^{-cX\theta^2}$.
+
+For the indicated displacement tilt to slope $Y/X$ first. The derivative of mean slope in
+the vertical tilt parameter is $v_s$, uniformly positive, with bounded higher derivatives.
+Undoing the tilt changes the exponent by $-b^2/(2v_sX)+O(|b|^3/X^2)$ and the prefactor by
+relative $O(|b|/X)$. Normalized end laws only translate the argument by at most $2Q$ in
+each coordinate. This changes the displayed log estimate by at most
+$C(Q\sqrt{kQ/X}+Q^2/X)$, within its error. This proves~\eqref{e12}.
+
+\paragraph{The full cut record.}
+Split only for $x>L_*$. Set $d_i=\lfloor ix/k\rfloor$, $i=0,\ldots,k$. For each internal
+cut $d_i$, retain the \emph{entire marked component} $\omega_i$ crossing that column, its
+offset $r_i$ from its starting column ($0\le r_i<T_i$), and the integer starting height
+$H_i$. See Figure~\ref{fbridge}. Since $x/k\ge K^{95}$ whereas $Q=K^{16}$,
+distinct cuts cross distinct bulk components. Put $z_i=H_i-sd_i$, $z_0=z_k=0$, and
+let $m_i=d_i-d_{i-1}$. We compare the cut law $P$ to a probability law $G$
+constructed in two steps.
+
+\begin{itemize}
+\item Sample a centred Gaussian bridge on these times with variance rate $v_s$ and round
+each height to the nearest point of $\mathbb Z-sd_i$.
+\item Independently at each cut assign probability $p_{s,Q}(\omega_i)/\mu$ to \emph{each}
+pair $(\omega_i,r_i)$ with $0\le r_i<T_i$. This is a probability because of the factor
+$T_i$ from the offsets.
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.99cm,y=0.83cm,font=\small]
+\fill[ink!7] (2.45,-.59) rectangle (9.32,.59);
+\draw[black!60,semithick] (0,0)--(12,0);
+\foreach \a/\b/\x/\name in {1.25/2.45/2/{i-1},5.19/6.54/6/{i},9.32/10.46/10/{i+1}}{
+ \filldraw[draw=ink,fill=ink!18] (\a,-.25) rectangle (\b,.25);
+ \draw[densely dashed,ink] (\x,-.43)--(\x,.8) node[above] {$d_{\name}$};
+ \fill[ink] (\a,0) circle (1.75pt) (\b,0) circle (1.75pt);
+}
+\filldraw[draw=brick,fill=brick!18] (5.19,-.25) rectangle (6.54,.25);
+\draw[brick,densely dashed] (6,-.43)--(6,.8);
+\draw[brick,|<->|] (5.19,.6)--node[midway,above,font=\footnotesize] {$r_i$} (6,.6);
+\fill[brick] (5.19,0) circle (1.75pt) (6.54,0) circle (1.75pt);
+\node[above] at (3.82,0) {$G_i$};
+\node[above] at (7.94,0) {$G_{i+1}$};
+\node[below,brick] at (5.86,-.26) {$\omega_i$};
+\draw[ink,semithick] (2.45,-.71)--(2.45,-.94)--(9.32,-.94)--(9.32,-.71);
+\node[below,ink] at (5.885,-.94) {interval resampled given $\mathcal H_i$};
+\end{tikzpicture}
+\caption{Horizontal projection of three successive crossing components.
+The offset counts columns from the start of a component. With the two
+outer records fixed, a single update replaces both adjacent gaps and
+the middle component. Its starting height is part of the record.}
+\label{fbridge}
+\end{figure}
+
+For clarity, write $a_i=(d_i-r_i,H_i)$ and $b_i=a_i+(T_i,Y_i)$ for the
+start and finish of the component at cut $i$. Put $b_0=(0,0)$ and
+$a_k=(x,sx)$. Denote by $U_i$ the renewal mass with the end types
+inherited by gap $i$, and by $U_{\rm par}$ the mass with the parent's
+end types. Conditioning the product weights on displacement gives
+\[
+ P\big((\omega_i,r_i,H_i)_{i=1}^{k-1}\big)=
+ \frac{\displaystyle\prod_{i=1}^{k-1}p_{s,Q}(\omega_i)
+       \prod_{i=1}^k U_i(a_i-b_{i-1})}{U_{\rm par}(x,sx)}.
+\]
+The record determines the heights on both sides of each crossing.
+The gap widths are $m_i+O(Q)$, and their vertical deviations from slope $s$ are
+$z_i-z_{i-1}+O(Q)$. In particular the actual widths exceed $Q^5$ and
+the deviations on the central set are $O(\sqrt{kQm_i})$. Thus on
+$\mathcal B=\{\max_i|z_i|\le 2\sqrt{xQ}\}$,~\eqref{e12} gives
+\begin{equation}\label{e13}
+ \left|\log\frac{P}{G}\right|
+ \le C k(1+(kQ)^{3/2})/\sqrt{\min_i m_i}=o(1).
+\end{equation}
+Here $\min m_i\ge K^{95}-1$, so the right side in~\eqref{e13} is $O_\beta(K^{-21})$. Indeed
+the $k$ factors $\mu^{-1}$ divided by the parent one account precisely for the offset law.
+The ratio of the Gaussian densities is the bridge density. The displacement and width
+changes cost $O(Q\sqrt{kQ/m_i}+kQ^2/m_i)$ per gap in the log, and integration over a unit
+rounding cell costs $O(\sqrt{kQ/m_i})$ per gap. Every cell in $\mathcal B$ with allowed
+marks is feasible by~\eqref{e12}. Outside $\mathcal B$ both masses are $\le C k e^{-cQ}$ by
+the maximal estimate of Section~\ref{s2} and the Gaussian tail, since the retained heights
+are at actual renewals within $Q$ columns of the cuts. In particular~\eqref{e13} is a
+bounded comparison at this split regardless of $k$ for sufficiently large $N$.
+
+\paragraph{Gaussian conditional variances.}
+The Gaussian bridge satisfies the conditional variance bound with coefficient $C k^2$ for
+single-coordinate heat baths. Here is a verification that includes arbitrary measurable
+functions. On the linear Gaussian space the unit normal to the subspace of all other
+coordinates is the normalized regression residual. Their Gram matrix is the precision
+matrix normalized to diagonal one. Its quadratic form before normalization is
+$\sum_i (u_i-u_{i-1})^2/(v_s m_i)$ with zero endpoints. Since the $m_i$ are comparable, its
+normalized least eigenvalue is at least $c/k^2$ by Cauchy--Schwarz on the partial sums. On
+the degree-$j$ Gaussian chaos for $j\ge1$, conditional expectation is the symmetric tensor
+power of the corresponding projection $P_i$ on linear functions (expand the conditional
+Gaussian exponential generating function). On the full tensor power
+$I-P_i^{\otimes j}\ge (I-P_i)\otimes I^{\otimes(j-1)}$. Sum, restrict to symmetric tensors
+and use density of polynomials. Independent marks can be added by variance tensorization
+and Jensen. Passing to rounded coordinates can only increase the right-hand conditional
+variances, since the conditioning is coarser.
+
+For a function of the cuts bounded in the range of $g$, extend arbitrarily within that
+range on infeasible cells. Compare its variance under $P$ to that under $G$ by centring at
+the $G$-mean. For each $G$ conditional variance centre at the $P$ conditional mean given
+the other cuts. In each comparison bound the central ratio by two and use the
+\emph{unconditional} tail on the complement. This yields a cut variance inequality with
+constant $C k^2$ and additive $C k^4 e^{-cQ}o_f^2$. In particular the comparison uses no
+lower bound on the mass of an individual conditioning event.
+
+\paragraph{Resampling two consecutive gaps.}
+Given all cuts, the intervening marked bridges are independent. Write $C_i$ for the full
+cut record, $C$ for the vector of records, $G_j$ for a gap, and $O_i$ for all gaps except
+$G_i,G_{i+1}$. Given $C_{-i}$, the law of $O_i$ does not depend on $C_i$. Put
+$\mathcal H_i=\sigma(C_{-i},O_i)$. The conditional mean centred at $\EE[g\mid C_{-i}]$
+satisfies
+\[
+ \EE[g\mid C]-\EE[g\mid C_{-i}]
+    =\EE[g-\EE(g\mid\mathcal H_i)\mid C] .
+\]
+Consequently the single-cut variance of the conditional mean is bounded on average by
+$\EE\Var(g\mid\mathcal H_i)$ by Jensen. This resamples the string between the end of cut
+$i-1$ and the start of cut $i+1$, including cut $i$. At a boundary use the true endpoint.
+Tensorize the remaining variance given the cuts over individual gaps and charge each to a
+containing two-gap window by removing conditions. A window receives at most two such
+charges. Together these give
+\begin{equation}\label{e14}
+ \Var_{\rm parent}g\le C k^2
+      \sum_{i=1}^{k-1}\EE[\Var(g\mid\mathcal H_i)]
+       +C k^4 e^{-cQ}o_f^2.
+\end{equation}
+Here $\mathcal H_i$ fixes the actual exterior string including its cut marks and positions.
+The conditional law is the next bridge with inherited end types. In particular
+$\mathcal H_i$ leaves the central event $\mathcal B$ unrestricted.
+
+\subsection{Counting overlaps in the recursion}\label{s9.3}
+
+Every child has width in $[x/k,3x/k]$. At a node of width $x>L_*$ charge every child whose
+slope differs from the parent's by more than $C_1 k\sqrt{Q/x}$ to the oscillation
+remainder. Stop at the first violation on each branch. There is no condition on success at
+any sibling. This is measurable from that child's exterior and has parent probability at
+most $C k e^{-cQ}$ by the same height estimate. The depth is at most
+\[
+ d_*=\left\lceil \log(w/L_*)/\log(k/3)\right\rceil+1 .
+\]
+The total permitted change in slope is at most $C_1 d_* k\sqrt{Q/L_*}=o(1)$, keeping all
+parents strictly in the range used for~\eqref{e12}. Over all nodes even the crude bound
+$(C k^3)^{d_*+1}$ is polynomial in $N$, so all errors together are $CN^C e^{-cQ}o_f^2$.
+
+For the energy estimate a factor $k$ per level would increase the final exponent by one.
+Conditional averaging over all histories of any fixed sequence of window indices is
+integration over the \emph{one original marked sample}. For that sample, at most four
+children at a node contain any given column, since each spans at most two mesh intervals up
+to the cut offsets. Thus at most $4^{d_*+1}$ leaf intervals contain a specified column. At
+a leaf all changes are inside an $O(L_*)$ square by cone confinement and the true end
+cutoffs. Use padding of order $L_*$ and~\eqref{e5}, with a centre determined by the fixed
+endpoints. Both copies have the same conditional marginal.
+
+After integration the number of leaf assignments to the same square for one marked sample
+is at most $C L_*4^{d_*+1}$ by counting columns in that square. Remove the initial cutoff
+restriction and the reference weight using their marginal bounds of Section~\ref{s7}.
+Sum~\eqref{e1} over these deterministic squares. A site is in $O(L_*^2)$ of their
+enlargements at fixed side. The resulting coefficient is bounded by
+\begin{equation}\label{e15}
+ K^{O(1)}(C k^2)^{d_*+1}4^{d_*+1}
+           \ \le\ w^2 K^{O_\beta(1)} .
+\end{equation}
+For the last inequality one has $\log(4C k^2)/\log(k/3)=2+O(1/\log k)$ and
+$\log w/\log k\le\log N/\log K=O(\log K)$. Rounding the depth loses only a fixed power of
+$k$. In~\eqref{e1} at this higher precision the explored scale is $O(L_*)$ and the
+auxiliary cutwidth is $O(\log L_*)=O(\log K)$. Thus all additional costs in~\eqref{e15} are
+still fixed powers of $K$. At inverse-polynomial precision the two local scales remain
+$C\log n$ and $C'\log\log n$ as in Sections~\ref{s2}--\ref{s7}. All padding and bad-square
+errors are $CN^C e^{-cQ}o_f^2$ or smaller. Combining with~\eqref{e11}, and
+applying~\eqref{e8} with $l=Q$ to the conditional fluctuations in Section~\ref{s8},
+gives~\eqref{e9} since $N^C e^{-c K^{16}}\le e^{-K^{15}}$ for sufficiently large $N$.
+This completes the proof of Proposition~\ref{precise}.
+
+\section{Propagating the plus phase from all minus}\label{s10}
+
+A WPI at time scale $w^2$ on its own does not give the required worst-case TV bound. The
+idea is to compare the cold chain to \emph{one stationary pure-plus process throughout
+space and time}, first far above a moving curve and then down to a mesoscopic band. This
+avoids choosing a censoring set from the spins of the evolving chain. The high-precision
+WPI is used just once at the end of each size in the recursion.
+
+Fix a top size $N$ and take $K$ as in Section~\ref{s9}. We work with a diagonal rectangle
+$D$ of width $w\le N$ and height $h=\rho w$, started at all minus. Only aspect ratios in
+$[0.99,1.01]$ will occur from a square, as checked below. Let $\Omega$ be an axis-parallel
+square enclosing $D$ with margin $10N$ on all sides. On the common rate-one marked Poisson
+clocks run the target chain $X$ and a stationary all-plus-boundary chain $Y$ on $\Omega$.
+The spins of $Y$ evolve inside $\Omega$, including along the edges of $D$. The auxiliary
+chains used below can all be run on this one system of clocks. Stationary comparison
+processes are coupled by running from the remote past. For a finite collection this also
+follows by taking a stationary limit of the joint monotone graphical construction, using
+fixed plus extensions outside an upper domain and fixed minus extensions outside a lower
+domain where these are ordered. The marginal laws are their Gibbs laws. Only orders that
+follow from the sitewise boundary comparison on the respective overlap are used.
+
+Use coordinates
+\[
+ t=\tfrac12(x+(h-y)/\rho),\qquad u=\tfrac12(x-(h-y)/\rho),\qquad
+ x=t+u,\quad y=h-\rho(t-u).
+\]
+Then $0<t<w$, $|u|\le d(t)=\min(t,w-t)$ and the stationary chord is $u=0$. Here $t$ is a
+spatial coordinate. Set
+\[
+ \begin{gathered}B_0=(\log N)^4,\qquad b_a(t)=a\sqrt{t(1-t/w)+B_0 a^2},\\
+ A=K^2,\quad \delta=10^{-6}/(K^2 B_0),\quad r=\lceil(\log N)^2\rceil .\end{gathered}
+\]
+Start at $a=\sqrt w$, when no site is above the curve, and replace $a$ by
+$a'=\max(A,(1-\delta)a)$ until reaching $A$. Only $w>K^{100}$ need this construction. There
+are at most $C K^2 B_0\log N$ epochs. The assertion at an epoch is that, except on an event
+of probability at most $N^{-60}$ cumulatively, $X\ge Y$ on every site above $b_a$
+\emph{from the end of that epoch to the common final horizon}. It is proved on the same
+joint probability space for all epochs.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.83cm,font=\small]
+\draw[->,black!65] (0,0)--(12,0) node[right] {$t$};
+\draw[->,black!65] (0,0)--(0,3.94) node[above] {$u$};
+\draw[ink,thick,domain=.48:11.52,samples=90]
+ plot (\x,{sqrt(12.25-.30*(\x-6)^2)});
+\draw[brick,thick,dashed,domain=.48:11.52,samples=90]
+ plot (\x,{sqrt(10.24-.25*(\x-6)^2)});
+\draw[black!55,dotted] (6,0) node[below] {$t_0$} -- (6,3.5);
+\foreach \x/\lbl in {2/{t_0-\ell},10/{t_0+\ell}}{
+ \draw[black!55,dotted] (\x,0) node[below] {$\lbl$} -- (\x,2.73);
+ \draw[ink,very thick] (\x,2.73)--(\x,2.93);
+ \fill[black] (\x,2.93) circle (1.75pt);
+}
+\draw[semithick] (2,2.93)--(10,2.93);
+\node[below,fill=white,inner sep=2pt] at (4.25,2.91) {patch chord};
+\fill[brick] (6,3.34) circle (2pt);
+\draw[brick,thin] (6,3.34)--(6.36,3.94) node[above] {$z$};
+\node[above,ink] at (3.1,3.12) {$b_a$};
+\node[below,brick] at (8.57,2.87) {$b_{a'}$};
+\node[left] at (1.98,3.08) {$a_S$};
+\node[right] at (10.02,3.08) {$b_S$};
+\end{tikzpicture}
+\caption{A newly covered site at $t=t_0$ in longitudinal coordinates. The patch
+corners are shifted above the old curve. The curvature gain exceeds both
+this shift and the drop to the next curve, leaving the site above the
+patch chord. Vertical differences are exaggerated.}
+\label{fcurve}
+\end{figure}
+
+\subsection{Geometric estimate for one site}\label{s10.1}
+
+For a newly covered site $z=(t,u)$ (Figure~\ref{fcurve}), $b_{a'}(t)\le u<b_a(t)$. Write $d=d(t)$ and
+$\ell=\lfloor d/K\rfloor$. Then $d\ge\sqrt{B_0}(a')^2$. Take the two points
+\[
+ (t-\ell,b_a(t-\ell)+100r),\qquad(t+\ell,b_a(t+\ell)+100r)
+\]
+in the $(t,u)$ coordinates. Round their physical coordinates to the nearest dual lattice
+points, calling them $a_S,b_S$. Take the rectangle $S$ with these NW and SE corners. Its SW
+sides have strictly positive $x$ and $y$ coordinates. Its NE sides may extend beyond $D$,
+always inside $\Omega$. The width and height are comparable to $2\ell$, its width is
+$\le3w/K$ and its aspect ratio $\rho_S$ satisfies
+\[
+             |\log(\rho_S/\rho)|\le C(\log N)^{-2}.
+\]
+Indeed $|b'_a|\le1/(2\sqrt{B_0})$, and for chord slope $q$ in the $(t,u)$ coordinates the
+physical aspect multiplier is $(1-q)/(1+q)$ before rounding. The variation of $b_a$ over
+distance $\ell$ is $o(\ell)$, the drop $b_a(t)-b_{a'}(t)$ is $O(\delta d)$ and $r=o(\ell)$.
+Thus $z$ is at distance at least $c\ell$ from all sides.
+
+The chord of $S$ lies well below $z$. If $p_0(t)=t(1-t/w)$ then
+\[
+ -b_a''(t)=\frac{a(1+4B_0 a^2/w)}{4(p_0(t)+B_0a^2)^{3/2}}.
+\]
+Throughout this interval $p_0+B_0a^2\le4\sqrt{B_0}d$ for large $N$. Taylor integration and
+$\ell\ge d/(2K)$ give
+\[
+ b_a(t)-\tfrac12(b_a(t-\ell)+b_a(t+\ell))
+        \ge \frac{a\sqrt d}{512 K^2 B_0^{3/4}}.
+\]
+The one-epoch drop is at most $2\delta b_a(t)\le4\delta a B_0^{1/4}\sqrt d$. After allowing
+the height shift $100r$ and rounding, the distance above the chord in physical coordinates
+is at least $c a\sqrt d/(K^2B_0^{3/4})$. Divided by $\sqrt\ell$ this exceeds $(\log N)^2$
+for sufficiently large $N$, because $a\ge K^2$.
+
+Trim the top $r$ rows and rightmost $r$ columns of $S$. Every site of the removed part
+immediately adjacent to the remaining rectangle and inside $D$ is above $b_a$. For example,
+along the top edge a positive horizontal displacement increases both $t$ and $u$ by half
+that amount. The slope of $b_a$ is bounded by $1/(2\sqrt{B_0})$, and moving inward by
+$r+O(1)$ costs only $O(r)$, covered by the shift $100r$. The right edge follows by
+decreasing $t$ while increasing $u$. This is why one comparison can be done at every newly
+covered site using only the \emph{previous} region.
+
+\subsection{A stationary comparison throughout the epoch}\label{s10.2}
+
+Take on $S$ a diagonal Dobrushin process $Z$ started at all minus at the start of this
+epoch, and its stationary counterpart $Z^*$. Both have the genuine plus north/east and
+minus south/west boundaries. Let $C_S$ be the preceding inner cut of removed sites. Up to
+probability $N^{-100}$ per patch on a polynomial horizon, these comparisons hold throughout
+that horizon.
+\begin{equation}\label{e16}
+              Y\ge Z^*\quad\text{on } C_S,\qquad
+              Z^*(z)\ge Y(z).
+\end{equation}
+The two inequalities in~\eqref{e16} use different surrounding systems. For the cut, take a stationary
+auxiliary process on $\Omega$ truncated by the north and east sides of $S$, with all-plus
+exterior. It dominates $Y$ on the truncated domain. It also dominates $Z^*$ on $S$ since
+they have equal NE boundary and $Z^*$ has fixed minus on SW. Every cut site is at distance
+at least $r-O(1)$ from the changed NE sides, so its discrepancy with $Y$ has probability at
+most $CN^C e^{-cr}$ by common-sign influence. This proves the first comparison. The phase
+occupied by $Z^*$ at a cut site is immaterial here.
+
+For the target $z$ use a stationary all-plus-boundary process on $S$, which dominates both
+$Y$ there and $Z^*$. Its discrepancy with $Z^*$ is at most $CN^C\exp(-c(\log N)^4)$ plus
+$CN^Ce^{-c\sqrt\ell(\log N)^2}$. To justify this, at distance $b$ above the chord in a
+rectangle of diameter $O(\ell)$, the probability of a path visit above half this height is
+at most $CN^C e^{-cb^2/\ell}$. Cut at the first offending vertex, apply the two-point
+bounds of Section~\ref{s2}, and use the positive curvature of $\xi$ on the compact set of
+directions, which gives excess at least $c b^2/\ell$. On the complement the site is on the
+plus side with the omitted minus side and collar at distance at least $cb$. Apply
+Section~\ref{s2} conditional on the full contour. This proves the second comparison at a
+fixed time.
+
+Both stationary discrepancy estimates pass to a time interval of length $T$ at cost $1+T$.
+Indeed for an ordered stationary pair, entries into disagreement at a site have the same
+mean count as exits. Exits can occur only on the site's rate-one clock when it disagrees.
+Sum over cut sites. All exponents here beat any fixed power, even after the polynomial
+union bound.
+
+By induction on the smaller width, after $C\log N$ times its $1/4$ mixing bound, $Z$ and
+$Z^*$ have coalesced with probability at least $1-N^{-100}$. Use TV submultiplicativity,
+the ordered coupling and summation of the one-site differences. Once coalesced they remain
+equal. On the preceding successful events, $X\ge Y\ge Z^*\ge Z$ on the cut inside $D$. On
+parts clipped by the north or east boundary of $D$, the real plus boundary dominates any
+value from $Z$. On the remaining west and south sides $Z$ has minus boundary. At the start
+of the epoch $Z$ is all minus. Attractiveness therefore gives $X\ge Z$ on the trimmed
+rectangle intersected with $D$ throughout the rest of the comparison. At the target after
+coalescence, $X(z)\ge Z^*(z)\ge Y(z)$. Only one time interval is spent for the entire
+epoch. The auxiliary rectangles can overlap arbitrarily, since each is used only in a
+simultaneous comparison with the \emph{same unmodified process}.
+
+There are $O(N^2)$ sites and $N^{o(1)}$ epochs. The bounds concern unconditional failure
+events under the common clocks, so there is no need to assume independence or to condition
+a new chain on earlier success. The total error can be taken below $N^{-60}$. The time
+accounting in Section~\ref{s12} justifies a common horizon $N^5$ for all the comparisons
+for sufficiently large $N$.
+
+\subsection{Recovering the actual plus boundary}\label{s10.3}
+
+At the final epoch the inequality holds on $u\ge b_A(t)$. To obtain the stronger
+equilibrium comparison needed near the true plus edges, use the second consequence of
+Section~\ref{s8} on $Y$ to impose all the physical north and east exterior neighbours of
+$D$ as plus pins in $\Omega$. Their locations are deterministic. Take the precision
+$N^{-60}$. The comparison process starts from its unconditional stationary marginal at the
+deterministic final epoch time. In a further polylogarithmic duration the scheduled process
+is within $N^{-60}$ of the plus law in $\Omega$ with these pins. The real chain continues
+to run normally.
+
+Let $F=\{u\ge2 b_A(t)\}\cap D$. Every site of $F$ is at distance at least $c A^2\sqrt{B_0}$
+from the complement of the preceding region inside $D$ and from the real south and west
+sides. This follows from the slope bound and $d(t)\ge u$. Any influence of a failed initial
+order outside the region on such a site in this duration is negligible by finite
+propagation. At the actual north and east sides the comparison values, pinned or otherwise,
+are bounded above by the true plus boundary. Thus the inequality persists on $F$ at the end
+of the pinning schedule up to an additional error $N^{-60}$.
+To compare equilibria, keep the north and east pins in this same ambient
+domain $\Omega$ and add plus pins on the south and west exterior neighbours
+of $D$. Only these distant sites change. The component on $D$ now has
+exactly the law $\pi_D^+$. Common-sign influence bounds the change of the
+marginal on $F$ by $N^{-60}$. Consequently at this deterministic time there is a coupling
+\begin{equation}\label{e17}
+             X|_F \ge Z^+|_F,\qquad Z^+\sim\pi_D^+,
+        \qquad\text{except with probability }O(N^{-55}).
+\end{equation}
+One uses a maximal coupling on $F$ and then disintegration for the rest. The pinning step
+accounts for the order-one boundary influence that would arise from switching to a
+finite-volume plus law right at a physical edge.
+
+\section{A warm initial law for the remaining band}\label{s11}
+
+Set $W=D\setminus F$, let $R=K$ and $d_0=\lceil K^6\rceil$. Take $P_0=\{d(t)\le 2d_0\}$
+inside $D$, so $|P_0|=O(K^{12})$ because $|u|\le d(t)$. Consider the decreasing event $E$
+that all spins on $P_0$ are minus and that no nearest-neighbour plus path from the physical
+north or east plus boundary reaches $W^{+4R}$ inside $D$. Let
+$\lambda=\pi_D^{\Dob}(\cdot\mid E)$. The two facts needed are
+\begin{equation}\label{e18}
+       \pi_D^{\Dob}(E)\ge e^{-K^{13}},\qquad
+       \lambda\preceq\pi_D^{\Dob}\preceq\pi_D^+.
+\end{equation}
+The order follows by the FKG inequality and boundary monotonicity. The probability estimate
+concerns an interface displaced by order $A\sqrt{d(t)}$ at distance $d(t)$ from the ends,
+with a taper towards both ends.
+
+\subsection{Cost of the displacement}\label{s11.1}
+
+Take dyadic nodes starting at $d_0$ from each end, doubling until the last distance
+$d_j\le w/4$ with $d_j>w/8$. Join the two innermost nodes by one interval. Add the two true
+endpoints. At the interior nodes prescribe renewal points within bounded lattice rounding
+of $(t,20A\sqrt{d(t)})$ in the coordinates of Section~\ref{s10}. Use the true two endpoint
+components, chosen from bounded admissible possibilities. If needed separate them first as
+bounded steps and start the first and last bulk segments at their inner renewals. The nodes
+are then joined by strings of bulk renewal components. All slopes differ from $-\rho$ by
+$O(A/\sqrt{d_0})=o(1)$. A segment of horizontal size $m$ has transverse displacement
+$O(A\sqrt m)$ relative to the original direction. Tilting each segment at its own mean
+slope gives a bulk renewal mass $\ge c/\sqrt m$ by Section~\ref{s2}. Undoing that tilt to
+the original one costs at most $\exp(C A^2)$ per segment because the difference
+$\xi(v)-h_{-\rho}\cdot v$ is bounded by $C$ times the squared transverse displacement
+divided by $m$, by smooth positive curvature. This uses the \emph{untruncated} bulk law.
+Its local limit estimate follows from the same Fourier argument as~\eqref{e12} at the mean.
+
+On each segment between interior nodes we may require all path points to have transverse
+deviation at most $A\sqrt{m}/4$ from its segment chord, reducing the mass by at most half
+for large $N$. Indeed discard a component longer than $c A\sqrt m$ by the exponential tail
+and union bound, and bound renewal deviations by the centred exponential-martingale
+estimate as in \cite[Appendix~A.3]{GG}, dividing by the normalizer if necessary. The
+resulting error is bounded by $CN^C e^{-c A^2}$ for the chosen sizes. Changes in the
+coordinate conversion are bounded uniformly, so one can take the deviation threshold
+smaller by a fixed factor. The first and last segments stay within the two caps in the
+longitudinal coordinate because every bulk point lies between its endpoint columns and
+heights. Rounding changes this statement by a bounded amount, covered by the $2d_0$ caps.
+
+For all $t$ outside the caps the resulting path lies strictly above $2 b_A(t)+10R$. Indeed
+$B_0 A^2=o(d_0)$, adjacent dyadic distances differ by a factor two, and on the central
+interval $d(t)$ is at most four times the distance of either endpoint from the nearer end.
+The chord height is therefore at least $(10-o(1)) A\sqrt{d(t)}$ before the indicated
+deviations. The width of any such interval is at most a constant times its smaller endpoint
+distance. The slope of $2b_A$ is bounded, so all sites of $W^{+4R}$ outside the caps lie
+strictly on the minus side, with room for lattice rounding. This last statement can also be
+seen by moving at fixed $t$ towards smaller $u$ until reaching the southwest boundary,
+without meeting the path. A connected plus path from the northeast cannot reach these sites
+since an edge joining two plus spins never crosses the open disagreement path.
+
+The prescribed renewal decomposition with fixed internal nodes counts each marked path at
+most once since internal renewals advance strictly in horizontal coordinate. Summing the
+products of the marked masses and dividing by the tilted normalizer, at most one before
+normalization by the two-point bound, gives probability at least
+$\exp[-C(A^2+\log N)\log N]$ under the reference law. Passing to the physical law costs at
+most $Z\le C$. Finally project this event to spins outside the caps. On each such exterior,
+setting all cap spins to minus cannot create any new plus connection, and it prevents every
+connection into the caps. Its conditional probability is at least $p^{|P_0|}$. This
+proves~\eqref{e18}. In particular it was unnecessary to prescribe a microscopic path of
+length $w$.
+
+\subsection{Resetting the unprepared region}\label{s11.2}
+
+By~\eqref{e17},~\eqref{e18} and gluing of couplings we may take a full sample
+$\eta\sim\lambda$ with $\eta|_F\le X|_F$ except with probability $O(N^{-55})$. Let $\eta^0$
+equal $\eta$ on $F$ and minus on $W$. Then $\eta^0\le X$ except for that same error. Start
+two fresh \emph{true Dobrushin} evolutions from $\eta^0$ and $\eta$ on common future
+clocks. We claim that they coalesce in time $\tau=(\log N)^{O(1)}$ except with probability
+$O(N^{-50})$.
+
+To verify this, first expose the fixed minus caps and the whole plus cluster attached to
+the northeast boundary, with its first layer of minus neighbours. On every history
+satisfying $E$, the event is decided and the remaining unexposed region has genuine minus
+boundary. Every site of $W^{+4R}$ is either fixed minus or unexposed. Conditional on this
+history its restriction there is stochastically dominated by the corresponding restriction
+of $\pi_D^-$, since extending the minus domain can only increase its spins. This statement
+uses the exposed \emph{minus separating layer}. The comparison is local.
+Appendix~\ref{appB} shows what fails for a global order.
+
+At a site at distance $>R$ from $W$, the initial states already agree on the
+$R$-neighbourhood. At a site within $R$ of $W$ and within $R$ of a physical plus side, the
+whole $R$-neighbourhood in $D$ lies in a cap for large $N$. Indeed being within $2R$ of $W$
+and the plus side implies $d(t)\le 2 b_A(t)+O(R)$ up to a bounded coordinate factor in the
+$R$ term. Squaring gives $d(t)=O(A^2\sqrt{B_0}+R)=o(d_0)$. Thus here too the initial states
+agree in that neighbourhood. In each case the probability of a difference after $\tau$ is
+bounded by finite propagation.
+
+For every other site within $R$ of $W$, the $R$-neighbourhood avoids the plus exterior and
+lies in $W^{+4R}$. The upper trajectory at this site is bounded in expectation, up to the
+propagation error, by the stationary minus-boundary process on $D$, using the preceding
+initial stochastic domination on the neighbourhood. The lower trajectory is bounded below
+by the process on $D$ started at all minus with minus boundary. Choose $\tau$ by the first
+assertion of Section~\ref{s8} with precision $N^{-60}$. Since $\tau\ll R$, both error terms
+are $O(N^{-60})$. The two true trajectories are ordered, so summing their one-site
+probability differences proves the coalescence claim.
+
+\subsection{From the warm law to worst-case total variation}\label{s11.3}
+
+Write $\alpha=w^2 K^{O_\beta(1)}$ for the coefficient of~\eqref{e9}, using the explicit
+upper bound in~\eqref{e15} and the local factors there. By~\eqref{e18} the warm density is
+at most $e^{K^{13}}$. At additional time at most $3\alpha(K^{13}+100\log N)$,~\eqref{e4}
+and~\eqref{e9} bound the TV error of the full warm trajectory by
+\[
+ \tfrac12\,e^{K^{13}}\big(e^{-3K^{13}-300\log N}+e^{-K^{15}/2}\big)
+       \le N^{-60}.
+\]
+Together with the reset coupling this gives, at each site, a lower bound for the plus
+probability from the all-minus start within $O(N^{-50})$ of the true equilibrium
+probability. The all-minus chain is below its own equilibrium. Rotation by $180^\circ$ and
+sign reversal give the corresponding upper bound for the all-plus chain in the same
+rectangle. Under the monotone grand coupling their total probability of disagreement is at
+most the sum of these differences over all sites. This bounds the TV distance from
+\emph{any} initial state by $O(N^{-48})$. Neither the initial all-minus density nor a union
+over a sequence of $w^2$ global WPI times occurs in this argument.
+
+\section{The time recurrence and the plus square}\label{s12}
+
+For a fixed top size $N$, stop the size recursion at $w\le K^{100}$. The polynomial gap
+from Section~\ref{s4} gives mixing in time $K^{O(1)}$ there, including the logarithm of the
+inverse minimum mass. We amplify this bound to accuracy $N^{-50}$ by $O(\log N)$
+repetitions, still within $K^{O(1)}$. In the other rectangles, all child widths are at most
+$3w/K$. Along a branch the depth is at most $1+\log N/\log(K/3)$. The sum of the changes of
+log aspect ratio in Section~\ref{s10.1} is $O((1+\log N/\log(K/3))/(\log N)^2)=o(1)$. Thus
+starting from a square every aspect ratio is in $[0.99,1.01]$ for sufficiently large $N$,
+as used above.
+
+Let $T(D)$ denote the deterministic time bound constructed recursively for $1/4$ mixing,
+retaining the stronger $O(N^{-48})$ accuracy of Section~\ref{s11.3} at the end of each
+nonterminal construction. The simultaneous comparisons and the single warm step yield
+\[
+ T(D)\le C K^2(\log N)^6\max_{S}T(S)+w^2 K^{O_\beta(1)} ,
+\]
+where the last factor is uniform over the rectangles by~\eqref{e15} and all fixed powers of
+$K$ above. An empty maximum is zero. Divide by $w^2$. The multiplier per level is at most
+$9C(\log N)^6$. Its product over the depth is bounded by
+\[
+ \exp\!\left[O\!\left(\left(1+\frac{\log N}{\log(K/3)}\right)
+                    (1+\log\log N)\right)\right]=K^{O(1)} .
+\]
+The normalized inhomogeneous term and the normalized base case are bounded by fixed powers
+of $K$ as well. Even the number of terms in the sum over levels is $O(\log N)$, absorbed by
+one further power of $K$. To make the horizon independent of any success event, set
+\[
+ J(w)=\max\{0,\lceil\log(w/K^{100})/\log(K/3)\rceil\},
+ \qquad U(w)=w^2 K^{b}(\log N)^{7J(w)}
+\]
+with a fixed $b$ larger by two than the required powers of $K$ in the base and normalized
+additive term. Compute these numbers before starting any process. For a nonbase parent,
+$J(w_S)\le J(w)-1$. The child-time contribution is at most $9C U(w)/\log N$ and the
+additive part is at most $K^{-2}U(w)$ after increasing $b$ if necessary. Thus the
+construction fits the allotted $U(w)$ unconditionally. The same depth estimate gives
+$U(w)\le w^2 K^{O_\beta(1)}\le N^5$ for every width reached. This justifies the comparison
+horizon in Section~\ref{s10} before carrying out the probabilistic induction. Extra time up
+to the deterministic bound is harmless by TV contraction.
+
+\paragraph{Four placements.}
+Finally take $N=4n$. For a site $x$ in the northeast quadrant of the
+target $n$-square, place this square in the northeast corner of the
+$N$-square with diagonal Dobrushin boundary, as in \cite[Section~2.5]{GG}.
+On the target square the larger process from minus bounds the target
+process from minus below. The larger square has the same exterior along
+the north and east sides. The site is at distance $\Omega(n)$ both from
+the large diagonal and from the two inner sides of the target square.
+By Section~\ref{s10.2} the large equilibrium plus probability at $x$ differs by at
+most $Ce^{-cn}$ from its value for the large all-plus boundary.
+Changing to the smaller all-plus domain costs another $Ce^{-cn}$
+by common-sign influence.
+
+Use the $O(N^{-48})$ error of Section~\ref{s11.3} at time $U(N)$ before summing
+over sites. A bound of $1/4$ at each site would be insufficient.
+The other quadrants use the three rotations of this placement. For
+the target chain from all plus use Section~\ref{s8} with error $N^{-50}$.
+At the larger of the allotted times the monotone coupling of the
+two target extrema has expected disagreement count at most
+$Cn^2(N^{-48}+e^{-cn})$, which tends to zero. Any other start and a
+stationary copy are squeezed between the two extrema. Since $K^{O(1)}$
+is at most $\exp(C_\beta\sqrt{\log n\,\log\log n})$, this proves
+\[
+              t_{\mix}^{+}(1/4)\le n^2\exp\!\left(C_\beta\sqrt{\log n\log\log n}\right)= n^{2+o(1)} .
+\]
+This is the upper bound of Theorem~\ref{main}.
+
+\section{A quadratic lower bound from entropy dissipation}\label{s13}
+
+This proof uses classical equilibrium estimates and is independent of
+the marked interface construction. Write $\pi^\pm=\pi_n^\pm$. Start
+the plus-boundary chain from $\pi^-$. The relative entropy of the
+initial law is bounded by a constant times the perimeter. We seek an
+observable with opposite values of order $n^2$ in the two phases
+whose squared gradient remains of order $n$ in expectation along this
+evolution.
+
+Total magnetization lacks this stability. Its squared flip differences
+sum to $4n^2$ at every configuration. We give each large block a score
+in $[-1,1]$. A connected set of open bonds crossing most subblocks
+will force the score to stay the same after one spin changes. Clipping
+an average at each scale also keeps the effect of a flip bounded when
+none of its enclosing blocks has this property.
+
+\begin{proposition}[A phase observable]\label{observable}
+There are constants $\lambda,D>0$ depending only on $\beta$ and
+increasing functions $F=F_n$ of the spins, with $|F|\le n^2$ and
+$|F(\sigma^x)-F(\sigma)|\le D$ for every spin flip $\sigma^x$, such that
+\begin{align}
+ \pi^+ F&=(1-o(1))n^2,\qquad \pi^- F=-(1-o(1))n^2,\label{means}\\
+ \log \pi^+\!\left[e^{\lambda G}\right]&\le n\log 2,\qquad
+ G(\sigma)=\sum_{x\in\Lambda_n}\big(F(\sigma^x)-F(\sigma)\big)^2.
+ \label{gradient}
+\end{align}
+\end{proposition}
+
+\subsection{Two crossing estimates}
+In the Edwards--Sokal coupling for either boundary sign, bonds have
+the random-cluster law with $q=2$, parameter $p_{\rm b}=1-e^{-2\beta}$
+and wired exterior. The wired component has the prescribed sign.
+A compatible assignment is constant on each open component. Given all
+bonds outside the internal edges of a square, the conditional law inside
+has a boundary partition and dominates free boundary. Indeed, the
+conditional open probability for an edge is $p_{\rm b}$ if its endpoints
+are already connected and $p_{\rm b}/(p_{\rm b}+2(1-p_{\rm b}))$
+otherwise. We use this comparison before assigning signs. For the coupling
+and planar duality see \cite[Sections~3.1--3.2]{DS}.
+
+\begin{lemma}\label{cross}
+The following bounds hold for some $C,c>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item In a square of side $L$, let a rectangle have sides comparable to
+ $L$ and distance at least $L/10$ from the boundary. The probability
+ that it lacks an open crossing in a prescribed direction is at most
+ $Ce^{-cL}$, uniformly conditional on all bonds off the square. The
+ same holds in the union of two adjacent $L$-squares, measuring distance
+ from the boundary of their union.
+ \item In the wired square of side $n$ the probability of a nonwired
+ open component of diameter at least $r$ is at most $Cn^2e^{-cr}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i) take the free primal law. Its planar dual has wired exterior
+at $\tanh\beta^*=e^{-2\beta}$, so $\beta^*<\beta_c$. The probability
+that two interior dual sites are connected, including through the wire,
+equals their plus-boundary spin product expectation. The covariance term
+is at most the full-plane zero-field two-point function by GHS and
+free-volume monotonicity. The latter decays exponentially
+by \cite[Theorem~2.1(3)]{DT}.
+
+At depth $d$ the mean is at most $Ce^{-cd}$. Start with free boundary
+and increase the nonnegative fields at boundary neighbours to their
+prescribed values. Each derivative is a covariance, bounded by its
+zero-field value by GHS. Sum the exponential bound over distances at
+least $d-O(1)$. Thus two deep dual sites separated by order $L$ have
+exponentially small connection probability. A failed primal crossing
+gives a transverse dual crossing with two such sites. The polynomial
+number of choices is absorbed by the exponential.
+
+For (ii), trace the outer boundary of the union of unit cells centred
+on the vertices of a nonwired open component. It contains a surrounding
+dual-open closed walk of diameter at least $r-O(1)$ if the component
+has diameter $r$. The dual now has free boundary and its connectivity
+probabilities are at most the full-plane subcritical correlations.
+Sum over starting points and possible displacements. One may wire a
+ring of exterior vertices with one edge for each spin interaction,
+retaining both exterior edges at every corner.
+\end{proof}
+
+We also need a deterministic fact about a $b\times b$ grid of good and
+bad sites. Suppose there are fewer than $(1-\delta)b$ vertex-disjoint
+good left-to-right nearest-neighbour paths. Then a self-avoiding
+top-to-bottom path, now allowing diagonal steps, has at least a $\delta$
+fraction of bad sites. Indeed, by Menger's theorem one can delete fewer
+than $(1-\delta)b$ good sites to stop all good crossings. The deleted
+and bad sites admit a top-to-bottom crossing in the eight-neighbour
+grid. Trace the right boundary of the remaining good cells reachable
+from an extra left column, recording the inaccessible cells just to its
+right. Successive cells share at least a corner. Erasing loops leaves a
+path of at least $b$ sites, of which fewer than $(1-\delta)b$ were deleted.
+The same planar alternative gives an all-bad crossing in the short
+direction of a strip lacking a good crossing in its long direction.
+
+\subsection{A bond certificate for a spin score}
+For $j\ge0$ let $a_j=2^{20}4^j$, and for $j\ge1$ set
+\[
+ b_j=2^{18}(j+1)^4,\qquad
+ \delta_j=\frac{1}{64(j+1)^2},\qquad
+ \varepsilon_j=\frac{1}{(j+1)^2},\qquad L_j=b_jL_{j-1}.
+\]
+Choose $L_0$ a sufficiently large fixed multiple of four. Each crossing
+test below at length $L_j$ then has failure probability at most
+$e^{-a_j}$, and the pair of central crossings has failure probability
+at most $\tfrac12 e^{-a_j}$. This follows by enlarging the constant
+in Lemma~\ref{cross}(i) for the finite list of shapes and using
+$L_j\ge4^jL_0$.
+
+The central square of a square of side $L$ consists of the middle $L/2$
+rows and columns. If it has open horizontal and vertical crossings,
+call the open component containing them, using only bonds within the
+original square, its \emph{central cluster}. Every choice gives the
+same cluster by planar intersection.
+
+A level-zero square is \emph{certified} when both central crossings
+occur. Let $u_0$ equal $+1$ if there is a vertical crossing of plus
+spins in the central square and $-1$ otherwise. On certification this
+is the sign of the central cluster for every compatible spin assignment.
+A minus horizontal crossing precludes a vertical plus crossing.
+
+Divide a level-$j$ square $B$ into a $b_j\times b_j$ grid of children.
+For $j\ge1$ define the score using only spins by
+\begin{equation}\label{clipping}
+ u_j(B)=\clip\!\left(\frac{\sum_{B'\ {\rm child\ of}\ B}u_{j-1}(B')}
+                          {(1-4\delta_j)b_j^2}\right),
+ \qquad \clip(t)=\max(-1,\min(1,t)).
+\end{equation}
+The certificate uses only bonds. For horizontally adjacent children,
+test for a horizontal open crossing of the rectangle spanning both
+central squares with their common central row range. This path traverses each central
+square horizontally and joins the central clusters
+of certified children. Rotate the test for vertical neighbours. Each
+test rectangle stays a quarter of a child side from the boundary of
+the pair, up to lattice rounding.
+
+Call a child good when it is certified and all joining tests to its
+neighbours in the parent succeed. Certify the parent if
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item it has both central crossings,
+ \item the grid has at least $(1-\delta_j)b_j$ vertex-disjoint good
+ horizontal crossings, and
+ \item the middle $b_j/4$ columns contain a good path from the top
+ row to the bottom row.
+\end{enumerate}
+All good paths here use nearest-neighbour steps.
+
+\begin{lemma}[Stability under a flip]\label{stable}
+On certification, $u_j$ is the sign of the central cluster for every
+compatible spin assignment. For $j\ge1$ it retains that value after
+any single spin in the square changes, even if the new assignment is
+incompatible with the bonds.
+\end{lemma}
+\begin{proof}
+The assertion about compatible assignments at level zero was proved
+above. Suppose it holds for the children. The good vertical path
+meets every good horizontal path. Joining the central clusters along
+the vertical path gives a connected open set inside the middle columns
+running from the top row of children to the bottom row of children.
+It crosses the parent's central square vertically and thus meets its
+horizontal open crossing. The central clusters on all the disjoint
+horizontal paths consequently belong to the parent's central cluster.
+This accounts for at least $(1-\delta_j)b_j^2$ children with the correct
+score. A spin change affects at most one more child. After multiplication
+by the required sign the average is at least
+$1-2\delta_j-2/b_j^2\ge1-4\delta_j$. Equation~\eqref{clipping} gives
+both assertions.
+\end{proof}
+
+\subsection{Failures across scales}
+
+\begin{lemma}\label{rare}
+Conditional on any exterior bond configuration, an $L_j$-square fails
+certification with probability at most $e^{-a_j}$. Put $Z_0=1$ on
+each base square. For $j\ge1$ put $Z_j=0$ on certification and set
+$Z_j$ equal to the sum of the child counts otherwise. There is a fixed
+$t>0$ such that
+\begin{equation}\label{moment}
+ \EE[e^{tZ_j}\mid\text{exterior bonds}]\le2
+\end{equation}
+for every $j$ and every square.
+\end{lemma}
+
+\begin{proof}
+The failure estimate holds at level zero by construction. Write
+$b=b_j$, $\delta=\delta_j$ and $a=a_{j-1}$. Conditional on the bonds
+outside a child and its neighbours, that child is bad with probability
+at most $5e^{-a}$. This uses the induction hypothesis, the four
+joining estimates and the tower property. For disjoint neighbourhoods
+the bounds multiply by successive conditioning. In any list of $k$
+distinct children at least $k/25$ share a pair of coordinate residues
+modulo five, so their neighbourhoods are disjoint. The probability that
+all $k$ are bad is at most $e^{-ak/50}$.
+
+For a specified self-avoiding eight-neighbour path of $\ell$ sites
+the probability that at least a $\delta$ fraction are bad is at most
+$2^\ell e^{-a\delta\ell/50}$. There are at most $b^2 8^\ell$ paths.
+If either grid test fails, the deterministic crossing alternative
+gives such a path with at least $b/4$ sites. The two tests together
+therefore fail with probability at most
+\[
+ 2b^2\sum_{\ell\ge b/4}
+  \exp\big(\ell(\log16-a\delta/50)\big)
+ \le 4b^2 e^{-a\delta b/400}
+ \le \tfrac12 e^{-4a}.
+\]
+Indeed $a\delta\ge4096$, $\delta b=4096(j+1)^2\ge16384$ and
+$\log(8b^2)\le100(j+1)^2$. Adding the parent crossing error proves
+the induction since $a_j=4a$.
+
+The count $Z_j$ records base squares with no certified positive-level
+ancestor inside the block. Let $t_0=b_1^{-2}$ and
+$t_j=(1-\varepsilon_j)t_{j-1}$. Then
+$t_j/t_0=(j+2)/(2j+2)\ge1/2$. Let $H_j$ be the supremum of conditional
+moments at parameter $t_j$. Split on failure, apply conditional
+H\"older with exponents $1/\varepsilon_j$ and $1/(1-\varepsilon_j)$,
+and condition successively on the disjoint internal edge sets of the
+children. This gives
+\[
+ H_j\le 1+\exp(-\varepsilon_j a_j)
+                   H_{j-1}^{(1-\varepsilon_j)b_j^2}.
+\]
+The power of the failure probability leaves exactly $t_{j-1}$ in the
+child moments. For $j=1$ we have $b_1^2\log H_0=1$. For $j\ge2$,
+\[
+ b_j^2\exp(-\varepsilon_{j-1}a_{j-1}/2)\le1
+ \quad\text{since}\quad
+ 2\log b_j<2^{19}4^{j-1}/j^2 .
+\]
+Inductively $H_j\le1+\exp(-\varepsilon_j a_j/2)$ for $j\ge1$.
+Taking $t=t_0/2$ proves~\eqref{moment}.
+\end{proof}
+
+\subsection{The observable and its gradient}
+\begin{proof}[Proof of Proposition~\ref{observable}]
+Take $j$ minimal with $L=L_j\ge\sqrt n$. Then $j\to\infty$,
+$j=O(\log n)$ and $L\le\sqrt n\,2^{18}(j+1)^4=o(n)$ for large $n$.
+Tile from a corner by full $L$-blocks and omit the incomplete blocks.
+If $M=\lfloor n/L\rfloor^2$ is the number retained, set
+\[
+ F(\sigma)=L^2\sum_B u_j(B).
+\]
+This is increasing, $|F|\le n^2$, and $ML^2=(1-o(1))n^2$. A given block
+fails certification with probability at most $e^{-a_j}$. Its certified
+central cluster has diameter at least $L/2-1$ and hence, apart from an
+event of probability at most $Cn^2e^{-c'L}$, is connected to the wire
+by Lemma~\ref{cross}(ii). Its sign is then the boundary sign. This is an
+estimate in expectation for each block, so no union bound on certification
+failures is needed to deduce~\eqref{means}.
+
+By the Lipschitz property of clipping, a flip changes $F$ by at most
+\[
+ D=2L_0^2\prod_{i\ge1}(1-4\delta_i)^{-1}<\infty .
+\]
+Indeed the factors $b_i^{-2}$ at the successive averages cancel the
+growth of block area. If any positive-level ancestor is certified, the
+change is zero by Lemma~\ref{stable}. Thus, for every compatible
+spin--bond pair,
+\[
+ G(\sigma)\le D^2 L_0^2\sum_B Z_j(B).
+\]
+The right side is measurable in the bonds. Take $\lambda=t/(D^2L_0^2)$
+and apply~\eqref{moment} successively to the disjoint internal edge
+sets of the blocks. We obtain $\log\pi^+[\exp(\lambda G)]\le M\log2
+\le n\log2$. The comparison concerns the actual flip differences, even
+when a flipped spin would violate a bond constraint.
+\end{proof}
+
+\subsection{Entropy and the speed of the score}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Let $\pi=\pi^+$, $\nu_t=\pi^-P_t^+$, $h_t=d\nu_t/d\pi$, and
+$H_t=\pi[h_t\log h_t]$. Global sign reversal identifies the two
+partition functions. There are $4n$ exterior bonds, so
+$\|h_0\|_\infty\le e^{8\beta n}$ and $H_0\le8\beta n$.
+For configurations $x,y$, let $c(x,y)$ be the transition rate and
+$Q(x,y)=\pi(x)c(x,y)$. All sums below count directed transitions.
+By reversibility,
+\begin{align*}
+ I_t=-H_t'
+ &=\tfrac12\sum_{x,y}Q(x,y)(h_t(x)-h_t(y))
+                   (\log h_t(x)-\log h_t(y))\\
+ &\ge\sum_{x,y}Q(x,y)
+         \frac{(h_t(x)-h_t(y))^2}{h_t(x)+h_t(y)} .
+\end{align*}
+Here the densities are positive, and we used
+$(u-v)(\log u-\log v)\ge2(u-v)^2/(u+v)$.
+Jensen's inequality under $\nu_t$ applied to $e^{\lambda G}/h_t$,
+together with~\eqref{gradient}, gives
+\[
+ \nu_t G\le\frac{H_t+\log\pi[e^{\lambda G}]}{\lambda}
+ \le K_\beta n,\qquad K_\beta=\frac{8\beta+\log2}{\lambda}.
+\]
+Symmetrizing the derivative and applying Cauchy--Schwarz yields
+\begin{align*}
+ |(\nu_t F)'|^2
+ &=\left|\tfrac12\sum_{x,y} Q(x,y)(h_t(x)-h_t(y))(F(y)-F(x))\right|^2\\
+ &\le \frac{I_t}{2}\sum_x\nu_t(x)\sum_y c(x,y)(F(y)-F(x))^2
+ \le \frac{I_t}{2}\,K_\beta n .
+\end{align*}
+The last step uses the rate bound one per site. Integrating in time and
+using $\int_0^T I_t\,dt\le H_0$ gives
+\begin{equation}\label{speed}
+ |\nu_T F-\nu_0 F|
+ \le\sqrt{K_\beta n T H_0/2}\le 2\sqrt{K_\beta\beta}\,n\sqrt T .
+\end{equation}
+At $T=n^2/(64K_\beta\beta)$ this is at most $n^2/4$.
+Equation~\eqref{means} implies $\pi F-\nu_T F\ge(7/4-o(1))n^2$.
+Attractiveness and monotonicity of $F$ make its expectation from all
+minus at most $\nu_T F$. Testing with $F/n^2$, whose range lies in
+$[-1,1]$, gives total variation at least $7/8-o(1)$ from that
+deterministic start.
+\end{proof}
+
+\section{Early passage and consequences}\label{s14}
+
+The same observable gives a pathwise form of the obstruction. For the
+next theorem $X_s$ denotes the process in the plus square and $\boldsymbol{-}$
+the all-minus configuration.
+
+\begin{theorem}\label{early}
+For some $c_0,c_1>0$ and all sufficiently large $n$,
+\[
+ \PP_{\boldsymbol{-}}\!\left(\sup_{0\le s\le c_0 n^2} F(X_s)\ge0\right)
+ \le e^{-c_1n},\qquad
+ \pi^+(F\le0)\le e^{-c_1n}.
+\]
+The first bound also holds from $\pi^-$. Thus $d_n(s)\ge1-2e^{-c_1n}$
+throughout this interval.
+\end{theorem}
+
+\begin{proof}
+First we strengthen the equilibrium separation to
+\begin{equation}\label{sep}
+ \pi^+(F<n^2/2)+\pi^-(F>-n^2/2)\le C e^{-cn}.
+\end{equation}
+The tiled region is a square of side $mL_0=(1-o(1))n$. On the
+$m\times m$ grid of level-zero squares, require a good site to have
+both central crossings and all joining tests to its grid neighbours.
+Use the path count from Lemma~\ref{rare} with $a=a_0$, $b=m$ and
+$\delta=1/32$. Except with probability $Ce^{-cm}$ there are at least
+$(1-\delta)m$ disjoint good horizontal crossings and one good vertical
+crossing. Their central clusters lie in one open component of diameter
+at least $mL_0-2L_0$. The wire meets this component except with
+exponentially small probability by Lemma~\ref{cross}(ii).
+Thus at most $\delta m^2$ base scores differ from the boundary sign.
+Compared with the constant array of that sign, successive averaging
+and clipping change the total score by at most
+\[
+ 2\delta(mL_0)^2\prod_{i\ge1}(1-4\delta_i)^{-1}\le4\delta(mL_0)^2,
+\]
+using $\sum_i4\delta_i<1/2$ and $\prod_i(1-x_i)\ge1-\sum_i x_i$
+for $0\le x_i\le1$. This proves~\eqref{sep}.
+
+Start now in stationarity $\pi^+$ on $[0,T]$. With $\mathcal L$ the
+generator, the martingale
+\[
+ M_s=F(X_s)-F(X_0)-\int_0^s\mathcal L F(X_u)\,du
+\]
+has jumps bounded by $D$ and predictable quadratic variation at most
+$\int_0^s G(X_u)\,du$. Let $R$ be the analogous martingale for the
+reversed equilibrium path. By reversibility it has the same law and
+the same bounds in reversed time. Cancellation of the compensators gives
+\[
+ 2\big(F(X_s)-F(X_0)\big)=M_s-(R_T-R_{T-s})
+\]
+at times away from jumps. Rational times and the fixed endpoint $T$
+suffice since there are almost surely finitely many jumps and none at $T$.
+
+Uniformize with a rate-$n^2$ Poisson process independent of the stationary
+discrete update chain. By~\eqref{gradient}, the probability that $G$ ever
+exceeds $Bn$ on this interval is at most
+$(1+n^2T)\exp(n\log2-\lambda Bn)$.
+For either martingale, writing $\langle M\rangle$ for its predictable
+variation, we have for $0<\theta\le1/D$
+\[
+ \PP\left(\sup_{s\le T}|M_s|\ge a,\ \langle M\rangle_T\le V\right)
+ \le 2\exp(-\theta a+\theta^2V).
+\]
+Indeed $\exp(\pm\theta M_s-\theta^2\langle M\rangle_s)$ is a nonnegative
+supermartingale by the compensated jump formula and
+$e^u-1-u\le u^2$ for $|u|\le1$. Stop at the first crossing of each
+signed level. Apply the same argument separately in reversed time.
+
+Choose $\lambda B>8\beta+\log2+4$, take $T=c_0 n^2$, $a=n^2/4$,
+$V=BnT$ and $\theta=a/(2V)$. The jump restriction then holds for large
+$n$. Choose $c_0$ small enough that $1/(64Bc_0)>8\beta+4$.
+The exponent $a^2/(4V)$ is $n/(64Bc_0)$. When both absolute maxima
+are below $a$, any increase in $F$ is at most $3a/2$. Consequently
+the stationary probability of an increase of at least $n^2/2$ by
+time $T$ is at most $e^{-(8\beta+1)n}$ for large $n$.
+
+Changing the initial law to $\pi^-$ multiplies path probabilities by
+at most $e^{8\beta n}$. Apply~\eqref{sep} at time zero to obtain the
+passage estimate from $\pi^-$. The event is increasing in the coupled
+paths, giving the bound from all minus as well.
+\end{proof}
+
+\subsection{Relaxation and entropy}
+Let $t_{\rm rel}$ denote the inverse spectral gap. The initial density
+in Section~\ref{s13} satisfies $\|h_0-1\|_2\le e^{4\beta n}$, whereas
+at $T=c_0n^2$ its distance from one in $L^2(\pi^+)$ is bounded below
+by a positive constant by Theorem~\ref{early}. Contraction by the
+factor $e^{-T/t_{\rm rel}}$ gives $t_{\rm rel}\ge c n$.
+
+If $H\le C I$ for every strictly positive probability density relative
+to $\pi^+$, with the entropy and dissipation of Section~\ref{s13}, then
+$C\ge c n^2$. Indeed, on $\{F<0\}$ the probability at $T$ from $\pi^-$
+tends to one and the stationary probability is exponentially small.
+Projecting the entropy onto this event gives $H_T\ge c'n$.
+Now use $H_T\le e^{-T/C}H_0$ and $H_0\le8\beta n$. The classical
+inequality $\operatorname{Ent}_{\pi^+}(g^2)\le C'D^{\pi^+}(g)$ implies
+$H\le (C'/4)I$ by setting $g=\sqrt h$ and using
+$(u-v)(\log u-\log v)\ge4(\sqrt u-\sqrt v)^2$.
+Here $\operatorname{Ent}_\pi(g^2)=\pi[g^2\log(g^2/\pi[g^2])]$.
+
+\subsection{Autocorrelation in the infinite plus phase}
+\begin{corollary}
+For the infinite-volume plus equilibrium $\mu$ and the rate-one dynamics,
+\[
+ \Cov_\mu\big(\sigma_0(0),\sigma_0(t)\big)\ge e^{-C\sqrt t}
+ \qquad(t\ge1).
+\]
+\end{corollary}
+\begin{proof}
+In a sample from $\mu$, replace the spins in an $n$-square by an
+independent $\pi^-$ sample. The resulting law $\rho$ is stochastically
+below $\mu$ by the Gibbs property. Comparing the boundary interactions
+and their normalizers gives $h=d\rho/d\mu\le e^{16\beta n}$.
+Write $P_s$ for the infinite-volume semigroup. The graphical coupling
+keeps this process on the square below the finite plus-boundary process
+from the same interior start. By~\eqref{means} and~\eqref{speed}, for
+$0\le s\le c_0 n^2$, decreasing $c_0$ if necessary,
+$\rho P_s F\le -n^2/2$ for large $n$.
+
+On the other hand $\mu F=(1-o(1))n^2$. In an ordered coupling to
+$\pi^+$ the difference of the two expectations is at most $D$ times
+the sum of one-site probability differences. This sum is $o(n^2)$ by
+convergence of centred plus boxes and domain monotonicity, ignoring
+a vanishing boundary fraction. Apply the same Lipschitz comparison to
+$\rho P_s\preceq\mu$. At some site $x$ the difference
+$\mu\sigma_x-\rho P_s\sigma_x$ is at least a fixed $c'>0$. Hence
+\begin{align*}
+ c'&\le\|h-1\|_2\,\|P_s(\sigma_x-\mu\sigma_x)\|_2\\
+   &\le e^{8\beta n}
+       \Cov_\mu\big(\sigma_0(0),\sigma_0(2s)\big)^{1/2},
+\end{align*}
+by reversibility and translation invariance. Take $s=t/2$ and $n$ a
+sufficiently large multiple of $\sqrt t$, rounded up and above the fixed
+minimum size. The comparisons and equilibrium identities on the lattice
+follow from finite-volume approximation. For a fixed time interval of
+length $s$, the probability that a backwards chain of updates from a
+given site reaches distance $r$ is bounded by
+$\sum_{k\ge r}(4s)^k/k!$.
+\end{proof}
+
+
+\appendix
+\section{Dependence of the two physical ends}\label{appA}
+
+For every fixed finite $\beta>\beta_c$, we construct four paths with the
+same marked middle for which the conditional weights of the two ends
+fail to factor. The example uses the full-lattice reference weight
+$q_\infty$ in the marking kernel of~\eqref{e7}. It explains why
+\eqref{e10} is an averaged estimate.
+
+Take the dual square $[0,10]^2$ with open path from $(0,10)$ to $(10,0)$. Use the unit step words
+\[
+ L_0=\mathrm{ESESWSEE},\qquad L_1=\mathrm{ESESWWSEEE},\qquad
+ J=\mathrm{ESSEESSE},\qquad
+ \gamma_{ij}=L_i\,J\,\operatorname{rev}(L_j)
+\]
+for $i,j\in\{0,1\}$. Here $\operatorname{rev}$ reverses the \emph{order} of the letters
+while keeping their directions. In all four paths the vertices $(3,7),(5,5),(7,3)$ are cone
+points. Fix the marked middle consisting of the two increments of $J$ with their
+intervening interval closed, and require its two outer endpoints to be renewals. All these
+events have positive probability, since taking every interval closed has positive
+probability. The reference weights of the four alternatives, summing over arbitrary marks
+in the two ends, have a product form by the renewal identity. Let $M_{ij}$ denote the
+corresponding \emph{physical} masses. Then
+\begin{equation*}\tag{A.1}\label{eA.1}
+ \frac{M_{00}M_{11}}{M_{01}M_{10}}
+ =
+ \frac{q_R(\gamma_{00})q_R(\gamma_{11})}{q_R(\gamma_{01})q_R(\gamma_{10})}
+ \frac{q_\infty(\gamma_{01})q_\infty(\gamma_{10})}{q_\infty(\gamma_{00})q_\infty(\gamma_{11})}
+ <1.
+\end{equation*}
+
+Here is a proof of strictness. Let $Q=Q_{\gamma_{00}}$, and put
+\[
+ A=\{\{(0,6),(0,7)\},\{(0,8),(1,8)\},
+       \{(-1,7),(0,7)\},\{(0,7),(0,8)\}\}.
+\]
+Write $B$ for the half-turn of $A$ about $(5,5)$. Direct inspection of the reservation
+pairs gives $Q_{\gamma_{ij}}=Q\cup A_i\cup B_j$, where $A_0=B_0=\varnothing$, $A_1=A$ and
+$B_1=B$. The lengths are $24+2i+2j$. In the finite square with $Q$ removed the
+edge-containing components have respective triples of edge count, number of $A$ edges and
+number of $B$ edges
+\[
+                   (79,3,0),\qquad (79,0,3).
+\]
+Thus the first ratio in~\eqref{eA.1} equals one by factorization of the even partition sum.
+All these graph facts, including admissibility, are checked by integer set operations in
+\texttt{check\_true\_cuts} in the companion script.
+
+In the full lattice with $Q$ removed there is a simple circuit of length 48 with successive
+straight runs through
+\[
+ (-1,7),\ (0,7),\ (0,-1),\ (11,-1),\ (11,3),\
+ (10,3),\ (10,11),\ (-1,11),\ (-1,7).
+\]
+Its first edge $e$ belongs to $A$ and the horizontal edge $f$ from $(11,3)$ to $(10,3)$
+belongs to $B$. Work on a finite exhaustion containing this circuit. Independently vary the
+common coupling on $A$ and the common coupling on $B$ from zero to the dual coupling
+$J_*=\operatorname{arctanh}u$. The mixed derivative of the log partition sum is a sum of
+edge-spin covariances, all nonnegative by GKS. This holds for $Z_0$ as well because the
+removed hyperbolic cosine factors have zero mixed derivative. For both varying parameters
+in $[J_*/2,J_*]$, the summand from $e,f$ has a positive lower bound independent of the
+exhaustion.
+
+For the last assertion take integer currents with weights $\prod_b J_b^{n_b}/n_b!$ and let
+$Z$ be the sum with empty source set. The covariance times $Z^2$ is the sum over a
+four-source current and a sourceless current in which the endpoints of $e$ are
+\emph{disconnected} in the union. Indeed switching along a path between these two endpoints
+as in Section~\ref{s9.1} identifies the complementary connected sum with the product of the
+two paired source sums. Put one unit of the first current on every circuit edge except
+$e,f$ and put zero elsewhere in both currents on every bond incident to a circuit vertex.
+The two remaining arcs are disjoint. Both currents away from these vertices can be
+arbitrary sourceless currents. If $Z'$ is their individual partition sum then
+$Z'/Z\ge\exp(-4J_*\cdot48)$ by deleting only incident couplings in the normalized spin
+partition function. This gives the uniform positive lower bound
+$(J_*/2)^{46}\exp(-8J_*\cdot48)$ for the indicated covariance. Integrating the mixed
+derivative proves a strictly positive log cross ratio for the four reference path weights,
+surviving the infinite-volume limit. Its reciprocal occurs in~\eqref{eA.1}, as claimed.
+
+The exact finite-graph determinant check in the companion script using a different $8$ by
+$6$ example and a one-layer enlarged graph tests the telescoping with both choices of a
+middle mark. The graph argument above is what establishes strictness for the
+infinite-volume decoration used here.
+
+\section{The local order after resetting spins}\label{appB}
+
+The restriction to $W^{+4R}$ in Section~\ref{s11.2} matters. Here is a finite illustration
+with no buffer. Label sites of a $4\times4$ box by $0\le i,j\le3$ and take
+$e^{-2\beta}=1/4$. Put
+\[
+ P_0=\{(0,3),(3,0)\},\qquad W=P_0\cup\{(i,j): i+j<3\}.
+\]
+Under the north/east plus, south/west minus law force $P_0$ to minus and forbid plus
+connections from the plus exterior to $W$. Call the conditional law $\lambda_4$. The
+exposure argument in Section~\ref{s11.2} gives $\lambda_4|_W\preceq\pi_4^-|_W$. The
+companion script independently constructs an exact increasing transport on the Boolean
+lattice of the eight spins in $W$. Its two marginal supports have sizes 64 and 256. It
+scales the integer weights to equal mass and routes them only along edges changing a minus
+to a plus.
+
+The full-domain order $\lambda_4\preceq\pi_4^-$ fails. At $(3,3)$ the respective plus
+probabilities, computed by exhausting all $2^{16}$ configurations with weights
+$4^{40-\#\text{disagreements}}$, are
+\[
+ \frac{1888087524103019}{2033358293543318}>\frac9{10},
+ \qquad
+ \frac{43908307164159139}{9880306389480515588}<\frac1{100}.
+\]
+The example concerns only this finite event. In the asymptotic argument the buffer permits
+a local comparison up to the prescribed time through finite propagation.
+
+\section{Scope of the finite checks}\label{checks}
+
+The proofs of the mixing bounds are analytic. The companion programs
+test finite identities and examples where the conditioning conventions
+or the constants matter. They do not verify the external equilibrium
+inputs, the uniform asymptotic estimates or the large-volume induction.
+
+\paragraph{Interface and spin checks.}
+At $u=1/4$, \texttt{verify.py} enumerates six small domains, including
+partially extended rectangles. Among $5{,}491$ contour fibres, $2{,}899$
+have a repeated visit. The script checks collar assignments and weights,
+$612{,}316$ subtrails including $4{,}420$ returns, and $7{,}879$ pin
+comparisons. On the four-by-four square it checks completions of
+$192$ exploration histories and $182$ histories for the reset,
+including the transport and probabilities in Appendix~\ref{appB}.
+For Appendix~\ref{appA} it verifies the finite reservation sets,
+components and cycle. The strict infinite-volume inequality follows
+from the current argument there.
+
+For a four-atom renewal law the program enumerates $3{,}508$ bridges,
+$1{,}115$ cut records and $1{,}600$ prefix--suffix pairs. It checks
+the density ratio including the $332$ infeasible pairs, and tests the
+two-gap variance comparisons on a specified function. It also checks
+positive pivots in $396$ rational shifted precision matrices. Its $56$
+curve examples use square geometry and downward rounding, including
+$16$ patches extending beyond a plus side. The rectangular estimate
+with nearest-point rounding is proved in Section~\ref{s10.1}.
+
+\paragraph{Lower-bound checks.}
+The program \texttt{verify\_lower.py} checks the scale inequalities
+through level $200$ and compares the disjoint-path and barrier counts
+for every mask on grids of sides $2,3,4$. At $e^{2\beta}=3$ it checks
+detailed balance and the entropy-speed calculation at the initial
+law on squares of sides two and three, using magnetization as a test
+function. The comparisons involving logarithms use floating point.
+These tests do not estimate the initial scale $L_0$.
+
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{LMST}
+\small
+\setlength{\itemsep}{4pt}
+
+\bibitem[BCK]{BCK}
+M.~Biskup, L.~Chayes and R.~Koteck\'y.
+\bref{10.1007/s00220-003-0946-x}{Critical region for droplet formation in the two-dimensional Ising model}.
+\emph{Comm. Math. Phys.} \textbf{242} (2003), nos.~1--2, 137--183.
+
+\bibitem[BM]{BM}
+T.~Bodineau and F.~Martinelli.
+\bref{10.1023/A:1019939712267}{Some new results on the kinetic Ising model in a pure phase}.
+\emph{J. Stat. Phys.} \textbf{109} (2002), nos.~1--2, 207--235.
+
+\bibitem[CIV]{CIV}
+M.~Campanino, D.~Ioffe and Y.~Velenik.
+\bref{10.1007/s00440-002-0229-z}{Ornstein--Zernike theory for finite range Ising models above $T_c$}.
+\emph{Probab. Theory Related Fields} \textbf{125} (2003), no.~3, 305--349.
+
+\bibitem[CMST]{CMST}
+P.~Caputo, F.~Martinelli, F.~Simenhaus and F.~L.~Toninelli.
+\bref{10.1002/cpa.20359}{``Zero'' temperature stochastic 3D Ising model and dimer covering fluctuations: a first step towards interface mean curvature motion}.
+\emph{Comm. Pure Appl. Math.} \textbf{64} (2011), no.~6, 778--831.
+
+\bibitem[DS]{DS}
+H.~Duminil-Copin and S.~Smirnov.
+\href{https://arxiv.org/abs/1109.1549}{Conformal invariance of lattice models}.
+In \emph{Probability and Statistical Physics in Two and More Dimensions},
+Clay Math. Proc. \textbf{15}, Amer. Math. Soc., Providence, RI, 2012, 213--276.
+
+\bibitem[DT]{DT}
+H.~Duminil-Copin and V.~Tassion.
+\bref{10.1007/s00220-015-2480-z}{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}.
+\emph{Comm. Math. Phys.} \textbf{343} (2016), no.~2, 725--745.
+
+\bibitem[GG]{GG}
+S.~Ganguly and R.~Gheissari.
+Polynomial mixing for 2D Ising with plus boundary conditions.
+Preprint, 2026. \arxivref{2611.31180}.
+
+\bibitem[GS]{GS}
+R.~Gheissari and A.~Sly.
+Rapid phase ordering of Ising dynamics on $\Z^2$.
+Preprint, 2026. \arxivref{2605.08052}.
+
+\bibitem[GHS]{GHS}
+R.~B.~Griffiths, C.~A.~Hurst and S.~Sherman.
+\bref{10.1063/1.1665211}{Concavity of magnetization of an Ising ferromagnet in a positive external field}.
+\emph{J. Math. Phys.} \textbf{11} (1970), no.~3, 790--795.
+
+\bibitem[IOSV]{IOSV}
+D.~Ioffe, S.~Ott, S.~Shlosman and Y.~Velenik.
+\bref{10.1214/21-AOP1555}{Critical prewetting in the 2d Ising model}.
+\emph{Ann. Probab.} \textbf{50} (2022), no.~3, 1127--1172.
+
+\bibitem[KS]{KS}
+D.~G.~Kelly and S.~Sherman.
+\bref{10.1063/1.1664600}{General Griffiths' inequalities on correlations in Ising ferromagnets}.
+\emph{J. Math. Phys.} \textbf{9} (1968), no.~3, 466--484.
+
+\bibitem[Leb]{Leb}
+J.~L.~Lebowitz.
+\bref{10.1007/BF01646608}{GHS and other inequalities}.
+\emph{Comm. Math. Phys.} \textbf{35} (1974), no.~2, 87--92.
+
+\bibitem[Lif]{Lif}
+I.~M.~Lifshitz.
+\href{https://jetp.ras.ru/cgi-bin/dn/e_015_05_0939.pdf}{Kinetics of ordering during second-order phase transitions}.
+\emph{Sov. Phys. JETP} \textbf{15} (1962), no.~5, 939--942.
+
+\bibitem[LMST]{LMST}
+E.~Lubetzky, F.~Martinelli, A.~Sly and F.~L.~Toninelli.
+\bref{10.4171/JEMS/363}{Quasi-polynomial mixing of the 2D stochastic Ising model with ``plus'' boundary up to criticality}.
+\emph{J. Eur. Math. Soc.} \textbf{15} (2013), no.~2, 339--386.
+
+\bibitem[MT]{MT}
+F.~Martinelli and F.~L.~Toninelli.
+\bref{10.1007/s00220-009-0963-5}{On the mixing time of the 2D stochastic Ising model with ``plus'' boundary conditions at low temperature}.
+\emph{Comm. Math. Phys.} \textbf{296} (2010), no.~1, 175--213.
+
+\bibitem[PW]{PW}
+Y.~Peres and P.~Winkler.
+\bref{10.1007/s00220-013-1776-0}{Can extra updates delay mixing?}
+\emph{Comm. Math. Phys.} \textbf{323} (2013), no.~3, 1007--1016.
+
+\end{thebibliography}
+
+\end{document}
