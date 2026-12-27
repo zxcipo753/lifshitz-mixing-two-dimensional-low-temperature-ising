@@ -1,7 +1,7 @@
 # The Lifshitz mixing exponent for the two-dimensional Ising model with plus boundary conditions
 
 **Peiwei Wu and Qian Peng** · December 26, 2026  
-Corresponding author [Qian Peng](mailto:zxcipo753@gmail.com)
+Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Citation metadata](CITATION.cff)
 
@@ -49,3 +49,7 @@ The proofs of the asymptotic estimates are analytic. The programs check finite c
 Peiwei Wu and Qian Peng. *The Lifshitz mixing exponent for the two-dimensional Ising model with plus boundary conditions*. Preprint, 2026. [Repository](https://github.com/zxcipo753/lifshitz-mixing-two-dimensional-low-temperature-ising).
 
 Released under the [Creative Commons Attribution 4.0 International license](LICENSE).
+
+## Lean 4 Companion Archive (`v1.0.1`)
+
+`ising-lifshitz-lean4-v101.tar.gz` provides a partial Stage-1 Lean 4 formalization archive covering 107 verified structural root theorems (zero `sorry`, standard axioms only); the complete analytic proof remains in `main.tex` / `main.pdf`.

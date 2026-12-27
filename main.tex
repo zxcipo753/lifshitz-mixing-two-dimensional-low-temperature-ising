@@ -8,7 +8,6 @@
 \usepackage{hyperref}
 \usepackage{bookmark}
 \definecolor{ink}{RGB}{21,68,96}
-\definecolor{brick}{RGB}{153,68,42}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
   pdftitle={The Lifshitz mixing exponent for the two-dimensional Ising model with plus boundary conditions},
   pdfauthor={Peiwei Wu and Qian Peng},
@@ -44,7 +43,7 @@
 \newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \title{\Large\bfseries The Lifshitz mixing exponent for the two-dimensional\\[3pt]
 Ising model with plus boundary conditions}
-\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:zxcipo753@gmail.com}{zxcipo753@gmail.com}.}}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 26, 2026}
 
 \begin{document}
@@ -1461,22 +1460,21 @@ $T_i$ from the offsets.
 \begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[x=0.99cm,y=0.83cm,font=\small]
-\fill[ink!7] (2.45,-.59) rectangle (9.32,.59);
-\draw[black!60,semithick] (0,0)--(12,0);
+\draw[black,semithick] (0,0)--(12,0);
 \foreach \a/\b/\x/\name in {1.25/2.45/2/{i-1},5.19/6.54/6/{i},9.32/10.46/10/{i+1}}{
- \filldraw[draw=ink,fill=ink!18] (\a,-.25) rectangle (\b,.25);
- \draw[densely dashed,ink] (\x,-.43)--(\x,.8) node[above] {$d_{\name}$};
- \fill[ink] (\a,0) circle (1.75pt) (\b,0) circle (1.75pt);
+ \filldraw[draw=black,fill=white] (\a,-.25) rectangle (\b,.25);
+ \draw[densely dashed,black] (\x,-.43)--(\x,.8) node[above] {$d_{\name}$};
+ \fill[black] (\a,0) circle (1.75pt) (\b,0) circle (1.75pt);
 }
-\filldraw[draw=brick,fill=brick!18] (5.19,-.25) rectangle (6.54,.25);
-\draw[brick,densely dashed] (6,-.43)--(6,.8);
-\draw[brick,|<->|] (5.19,.6)--node[midway,above,font=\footnotesize] {$r_i$} (6,.6);
-\fill[brick] (5.19,0) circle (1.75pt) (6.54,0) circle (1.75pt);
+\filldraw[draw=black,thick,fill=white] (5.19,-.25) rectangle (6.54,.25);
+\draw[black,densely dashed] (6,-.43)--(6,.8);
+\draw[black,|<->|] (5.19,.6)--node[midway,above,font=\footnotesize] {$r_i$} (6,.6);
+\fill[black] (5.19,0) circle (1.75pt) (6.54,0) circle (1.75pt);
 \node[above] at (3.82,0) {$G_i$};
 \node[above] at (7.94,0) {$G_{i+1}$};
-\node[below,brick] at (5.86,-.26) {$\omega_i$};
-\draw[ink,semithick] (2.45,-.71)--(2.45,-.94)--(9.32,-.94)--(9.32,-.71);
-\node[below,ink] at (5.885,-.94) {interval resampled given $\mathcal H_i$};
+\node[below,black] at (5.86,-.26) {$\omega_i$};
+\draw[black,semithick] (2.45,-.71)--(2.45,-.94)--(9.32,-.94)--(9.32,-.71);
+\node[below,black] at (5.885,-.94) {interval resampled given $\mathcal H_i$};
 \end{tikzpicture}
 \caption{Horizontal projection of three successive crossing components.
 The offset counts columns from the start of a component. With the two
@@ -1648,24 +1646,24 @@ joint probability space for all epochs.
 \begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[x=1cm,y=0.83cm,font=\small]
-\draw[->,black!65] (0,0)--(12,0) node[right] {$t$};
-\draw[->,black!65] (0,0)--(0,3.94) node[above] {$u$};
-\draw[ink,thick,domain=.48:11.52,samples=90]
+\draw[->,black] (0,0)--(12,0) node[right] {$t$};
+\draw[->,black] (0,0)--(0,3.94) node[above] {$u$};
+\draw[black,thick,domain=.48:11.52,samples=90]
  plot (\x,{sqrt(12.25-.30*(\x-6)^2)});
-\draw[brick,thick,dashed,domain=.48:11.52,samples=90]
+\draw[black,thick,dashed,domain=.48:11.52,samples=90]
  plot (\x,{sqrt(10.24-.25*(\x-6)^2)});
-\draw[black!55,dotted] (6,0) node[below] {$t_0$} -- (6,3.5);
+\draw[black,dotted] (6,0) node[below] {$t_0$} -- (6,3.5);
 \foreach \x/\lbl in {2/{t_0-\ell},10/{t_0+\ell}}{
- \draw[black!55,dotted] (\x,0) node[below] {$\lbl$} -- (\x,2.73);
- \draw[ink,very thick] (\x,2.73)--(\x,2.93);
+ \draw[black,dotted] (\x,0) node[below] {$\lbl$} -- (\x,2.73);
+ \draw[black,very thick] (\x,2.73)--(\x,2.93);
  \fill[black] (\x,2.93) circle (1.75pt);
 }
 \draw[semithick] (2,2.93)--(10,2.93);
 \node[below,fill=white,inner sep=2pt] at (4.25,2.91) {patch chord};
-\fill[brick] (6,3.34) circle (2pt);
-\draw[brick,thin] (6,3.34)--(6.36,3.94) node[above] {$z$};
-\node[above,ink] at (3.1,3.12) {$b_a$};
-\node[below,brick] at (8.57,2.87) {$b_{a'}$};
+\fill[black] (6,3.34) circle (2pt);
+\draw[black,thin] (6,3.34)--(6.36,3.94) node[above] {$z$};
+\node[above,black] at (3.1,3.12) {$b_a$};
+\node[below,black] at (8.57,2.87) {$b_{a'}$};
 \node[left] at (1.98,3.08) {$a_S$};
 \node[right] at (10.02,3.08) {$b_S$};
 \end{tikzpicture}

@@ -13,10 +13,10 @@
     }
   ],
   "publication_date": "2026-12-26",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "<p>We study continuous-time heat-bath dynamics for the zero-field nearest-neighbour Ising model on an n by n square with all exterior spins fixed at plus. At every fixed finite inverse temperature β above the critical value, with rate one per site, the worst-case total variation mixing time at distance 1/4 lies between c<sub>β</sub> n<sup>2</sup> and n<sup>2</sup> exp(C<sub>β</sub> √(log n log log n)). Thus the mixing exponent is two.</p><p>For the upper bound we use the decorated equilibrium interface representation of Ganguly and Gheissari. We compare local spin variances under the actual boundary law, approximate the joint distribution at a growing number of cuts by a rounded Gaussian bridge, and propagate the plus phase above a moving curve. The lower bound holds from all minus. Its proof uses a multiscale spin observable with an exponential moment bound on its squared gradient and a time-dependent entropy estimate.</p>",
+  "description": "<p>We study continuous-time heat-bath dynamics for the zero-field nearest-neighbour Ising model on an n by n square with all exterior spins fixed at plus. At every fixed finite inverse temperature β above the critical value, with rate one per site, the worst-case total variation mixing time at distance 1/4 lies between c<sub>β</sub> n<sup>2</sup> and n<sup>2</sup> exp(C<sub>β</sub> √(log n log log n)). Thus the mixing exponent is two.</p><p>For the upper bound we use the decorated equilibrium interface representation of Ganguly and Gheissari. We compare local spin variances under the actual boundary law, approximate the joint distribution at a growing number of cuts by a rounded Gaussian bridge, and propagate the plus phase above a moving curve. The lower bound holds from all minus. Its proof uses a multiscale spin observable with an exponential moment bound on its squared gradient and a time-dependent entropy estimate.</p><p>Version 1.0.1 updates the corresponding contact email to the canonical address, renders all TikZ diagrams in pure black, and adds a partial Stage-1 Lean 4 formalization companion archive (<code>ising-lifshitz-lean4-v101.tar.gz</code>) verifying 107 structural root theorems with zero <code>sorry</code> and standard axioms only; the complete analytic proof remains in the manuscript.</p>",
   "keywords": [
     "Ising model",
     "Glauber dynamics",
